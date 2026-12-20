@@ -1,0 +1,24 @@
+\section{Additional analytical controls}\label{app:multi}
+\paragraph{Many small nuisance factors instead of one large alphabet.}
+Let $A$ be any finite stationary background with law $\pi$, transition $P_A$, largest stationary mass $\pi_{\max}$ and smallest diagonal transition probability $\rho_{\min}$. Let the independent $B$ retain its value with probability $\beta$ and otherwise redraw uniformly. For the same pointwise score, the random row replacement improves the objective by at least
+\[
+ [c(\rho_{\min}-\beta)-\lambda(N-1)W\pi_{\max}]H.
+\]
+Indeed, use the uncentered stationary alignment difference and decompose off the row mean. The original residual cross covariance is at most $\beta H$, since $P_A$ contracts $L^2(\pi)$. Row sampling retains the same expected squared norm, and cross terms between uncorrelated sampled rows vanish. Only diagonal row transitions contribute to its residual cross covariance, at least $\rho_{\min}H$. The slice-wise sampling variance now scales with $\sum_a\pi_a^2\Var(f\mid a)\le\pi_{\max}\sum_a\pi_a\Var(f\mid a)$, after applying sphere isotropy. The original uniform refresh is the case $\rho_{\min}=\alpha+(1-\alpha)/M$.
+
+For example, let $A$ consist of fourteen independent balanced signs, each retaining at rate $0.9995$. Their $2^{14}-1$ nonconstant sign products have eigenvalues $0.9995^{|I|}$, all greater than the original $\beta=98/99$. Thus in the white objective every global optimum at width up to 16,383 is background-only. The joint transition diagonal is $(0.99975)^{14}$, larger than $\beta$, and with $\pi_{\max}=1/2^{14}$ the soft replacement bracket is positive at the original $N,\lambda$ and grid. Fourteen background variables thus suffice for both objective comparisons.
+
+\paragraph{More lags in the same positive spectrum.}
+Giving each of several positive prediction lags $\ell$ a nonnegative weight $\mu_\ell$ and its own whitened fitting head replaces the spectral reward $\lambda^2$ by $\sum_\ell\mu_\ell\lambda^{2\ell}$. This is strictly increasing on the positive spectrum if the total weight is positive. The same leading spans are optimal for all lags, since they are $T$-invariant. Longer or multiple finite horizons in this pure refresh model therefore do not change the width cutoff.
+
+\paragraph{Stationary fluctuation bound.}
+For the finite-batch projective SGD of Appendix~\ref{app:dynamics}, let $\Delta=\alpha-\beta$, and $V_b(\theta)=\sin^2\theta$. The conditional mean of $g(\theta)$ is $-\Delta\sin 2\theta/2$ and $\E g(\theta)^2\le\Delta^2\sin^2(2\theta)/4+1/n$. As $|g|\le1$, Taylor expansion with $|V_b''|\le2$ and $|\arctan t-t|\le |t|^3/3$ gives, for $\eta<1/2$,
+\[
+ \E[V_b(T_{\bar S}\theta)-V_b(\theta)\mid\theta]
+ \le -\eta\Delta\,\sin^2(2\theta)/4+(1+\eta/3)\eta^2/n .
+\]
+So every invariant law satisfies $\E\sin^2(2\theta)\le4(1+\eta/3)\eta/(n\Delta)$. Along small steps or large batches this controls concentration near the \emph{set of both} coordinate axes. It neither singles out the background axis nor claims a limit for noisy task accuracy.
+
+\paragraph{A sharp noise scale for small average-coordinate excess.}
+In the original fixed (even-$M$) world, for $1\le d\le M-1$, the best gain above chance under a per-coordinate excess-loss budget $S_d-S_d^\star\le e$ and independent Gaussian readout noise is of order $\min(1,\sqrt{de}/\sigma)$ whenever $de>0$ is sufficiently small. For a matching lower bound, replace the first white slow coordinate $u(A)$, a balanced sign, by $\sqrt{1-t^2}\,u(A)+tq(B)$, where $q$ is a standardized, symmetric, equally spaced injective class statistic and $t=\sqrt{de/(\alpha^2-\beta^2)}$. For small $t$ the two sign clusters are disjoint, so this witness has excess exactly $e$. The other $d-1$ coordinates remain white pure-background features. A fixed threshold at the positive background cluster center, guessing just the two extreme class offsets, gives at least $\beta/(2K)$ times their Gaussian TV; the other background cluster has a nonnegative contribution. This matches the scale of the total-variation upper bound. The positive-noise limit tends to the full-input score when $\sigma/\sqrt{de}\to0$, by the strictly linear class spacing. For the soft model, adding the same class offset along any unit direction to a background minimizer costs at most $[c(1-\beta)+\lambda NW]t^2/d$: the finite-batch modulus term does not increase and the real characteristic term changes at most quadratically. A similar threshold at any one background row yields the lower-bound scale. Full recovery in that model's low-noise limit is a statement for a fixed finite optimum and sufficiently small offset compared to its distinct-center separations, not a uniform separation over varying tables.
+

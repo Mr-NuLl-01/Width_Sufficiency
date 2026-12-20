@@ -1,0 +1,24 @@
+{
+  "origin": "all primary ReLU generic runs; no seed filtering",
+  "start_step": 3000,
+  "end_step": 12000,
+  "seed_list": [
+    1103,
+    2081,
+    3109,
+    4199,
+    5209,
+    6287,
+    7331,
+    8353
+  ],
+  "original_lr": 0.08,
+  "original_batch": 64,
+  "source_experiment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source_sha256": "1898582acd0891468a1394fb463f66b910d695a4f17ae1cded57635a490764bc"
+  }
+}

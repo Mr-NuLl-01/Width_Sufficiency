@@ -1,0 +1,93 @@
+{
+  "n_seeds": 8,
+  "details": [
+    {
+      "seed": 1103,
+      "batch": 64,
+      "trace_cov_A_gradient": 0.056126863511273904,
+      "trace_cov_lower_bound": 0.002216029338977768,
+      "first_batch_norm": 0.2378733234307143,
+      "formula_vs_explicit_backprop_max_abs": 1.8041124150158794e-16,
+      "audit_repeated_draws": 16384,
+      "empirical_cov_trace": 0.056249171612483474,
+      "empirical_to_exact_ratio": 1.0021791365766413
+    },
+    {
+      "seed": 2081,
+      "batch": 64,
+      "trace_cov_A_gradient": 0.00512227183673464,
+      "trace_cov_lower_bound": 0.00020253872432288362,
+      "first_batch_norm": 0.07269607648628369,
+      "formula_vs_explicit_backprop_max_abs": 1.5612511283791264e-17,
+      "audit_repeated_draws": 16384,
+      "empirical_cov_trace": 0.005145633807717342,
+      "empirical_to_exact_ratio": 1.0045608612208279
+    },
+    {
+      "seed": 3109,
+      "batch": 64,
+      "trace_cov_A_gradient": 0.0081184365887189,
+      "trace_cov_lower_bound": 0.00033146496960329756,
+      "first_batch_norm": 0.06138896570503464,
+      "formula_vs_explicit_backprop_max_abs": 1.3010426069826053e-17,
+      "audit_repeated_draws": 16384,
+      "empirical_cov_trace": 0.008123050180108914,
+      "empirical_to_exact_ratio": 1.0005682856963403
+    },
+    {
+      "seed": 4199,
+      "batch": 64,
+      "trace_cov_A_gradient": 0.004870589091450099,
+      "trace_cov_lower_bound": 0.00019589800332037166,
+      "first_batch_norm": 0.06639482347530568,
+      "formula_vs_explicit_backprop_max_abs": 8.673617379884035e-18,
+      "audit_repeated_draws": 16384,
+      "empirical_cov_trace": 0.004889001913085263,
+      "empirical_to_exact_ratio": 1.0037804095745804
+    },
+    {
+      "seed": 5209,
+      "batch": 64,
+      "trace_cov_A_gradient": 0.004903697621667916,
+      "trace_cov_lower_bound": 0.00019382339190883454,
+      "first_batch_norm": 0.04845443493460897,
+      "formula_vs_explicit_backprop_max_abs": 1.214306433183765e-17,
+      "audit_repeated_draws": 16384,
+      "empirical_cov_trace": 0.004907478440771814,
+      "empirical_to_exact_ratio": 1.0007710139155381
+    },
+    {
+      "seed": 6287,
+      "batch": 64,
+      "trace_cov_A_gradient": 0.0034319930904504296,
+      "trace_cov_lower_bound": 0.00013670693769692765,
+      "first_batch_norm": 0.045859425966919165,
+      "formula_vs_explicit_backprop_max_abs": 1.0408340855860843e-17,
+      "audit_repeated_draws": 16384,
+      "empirical_cov_trace": 0.003406904354994786,
+      "empirical_to_exact_ratio": 0.9926897476788478
+    },
+    {
+      "seed": 7331,
+      "batch": 64,
+      "trace_cov_A_gradient": 0.004543096009660111,
+      "trace_cov_lower_bound": 0.00017196211260965406,
+      "first_batch_norm": 0.08347236663468792,
+      "formula_vs_explicit_backprop_max_abs": 1.734723475976807e-17,
+      "audit_repeated_draws": 16384,
+      "empirical_cov_trace": 0.004567025991537963,
+      "empirical_to_exact_ratio": 1.0052673291136636
+    },
+    {
+      "seed": 8353,
+      "batch": 64,
+      "trace_cov_A_gradient": 0.012445743947174175,
+      "trace_cov_lower_bound": 0.0004996197705239126,
+      "first_batch_norm": 0.11480876119123126,
+      "formula_vs_explicit_backprop_max_abs": 2.2551405187698492e-17,
+      "audit_repeated_draws": 16384,
+      "empirical_cov_trace": 0.01250607135019935,
+      "empirical_to_exact_ratio": 1.0048472315742019
+    }
+  ]
+}

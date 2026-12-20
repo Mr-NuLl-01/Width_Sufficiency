@@ -1,0 +1,21 @@
+\section{Exact finite certificates at fixed \texorpdfstring{$M,N$}{M,N}}\label{app:finitecert}
+The table below uses the original $M=10000,N=128$ and the stated grid. For a code supported in an affine $r$-plane, let $x=\sqrt d\|P_r u\|$, with density proportional to $x^{r-1}(1-x^2/d)^{(d-r-2)/2}$ on $0<x<\sqrt d$. At each orientation inside the plane the unknown characteristic modulus is a single function of $s=t_j x$. Under the change of variables from $x$ to $s$, the weights of the positive and negative frequency pairs are $a_j(s)=2w_j\rho_{r,d}(s/t_j)/t_j$. Allow the modulus to be an arbitrary measurable function, relaxing its characteristic-function constraints. Minimizing the weighted squares pointwise gives the lower integrand
+\[
+ \sum_j a_j(s)q_j^2-\frac{(\sum_j a_j(s)q_j)^2}{\sum_j a_j(s)}
+\]
+with zero value when all weights vanish. The certificate program bounds the density on successive intervals and encloses the exponential weights by rational numbers. Here $r,d$ are even, permitting integer-power bounds for the density. The comparator uses $M/2$ Gaussian draws of covariance $0.983 I_d$ and their antipodes. Its mean is exactly zero and its empirical-characteristic variance is $(1-p_v^2)^2/M$ at each node, where $p_v=\exp(-0.983\,t_j^2/2)$. At least one deterministic table has loss no greater than this expectation.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Ambient $d$ & Rank excluded & Certified rank $\ge$ & Penalty-gap lower bound\\
+\midrule
+100  & $\le40$ & 41 & 0.0031675126\\
+512  & $\le60$ & 61 & 0.0031906828\\
+1000 & $\le64$ & 65 & 0.0031542802\\
+4096 & $\le68$ & 69 & 0.0030679842\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four gaps exceed the common comparator upper bound $0.002931064980081$ above the same completed-square baseline. This is a certified lower bound on rank at any optimum, not an estimate of the actual optimal rank. Beyond rank alone, the same certificate and the triangle inequality for the sliced characteristic discrepancies show (for $d=1000$) trace covariance at least $1.81839\cdot10^{-4}$ outside any affine 64-plane, with no implication that all 1,000 principal variances are large. To see this transfer, replacing $f$ by its orthogonal affine projection costs at most $\sqrt{W e_r}$ in the square-root discrepancy norm, where $e_r$ is the residual trace divided by $d$. The comparator and low-rank gap bound the two square-root norms in opposite directions. The repository contains the \href{https://github.com/Mr-NuLl-01/Width_Sufficiency/blob/main/spectral_audit/sigreg_rank_certificate.mjs}{exact-integer checker}, its \href{https://github.com/Mr-NuLl-01/Width_Sufficiency/blob/main/spectral_audit/sigreg_rank_certificate_final_stdout.json}{expected interval outputs}, and comparator controls.
+

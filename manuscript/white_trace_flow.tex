@@ -1,0 +1,34 @@
+\section{Noiseless and noisy readout along the same white flow}\label{app:whiteflow}
+Return to the product-refresh world of Theorem~\ref{thm:white}. Put $p=MK-1$ and identify the centered $L^2(X)$ with $\R^p$ in a fixed orthonormal basis. A white code is a frame $U\in\R^{p\times d}$ with $U^\top U=I_d$; its evaluations are $U^\top\varphi(x)$ for the vector $\varphi$ of basis fields. Set $S=T^2$, $P_A$ the centered background projection, and $\gamma=\alpha^2-\beta^2>0$. The objective in this appendix is the \emph{sum} $J=d S_d$, with the unrestricted head optimized exactly at each code. Gradient time for the mean $S_d$ is obtained by substituting $t/d$ for $t$ below.
+
+\begin{proposition}[Exact decoding along the finite-time flow]\label{prop:whiteflow}
+Let $2\le d\le M-1$ and let the starting matrix $G\in\R^{p\times d}$ have a Lebesgue density; orthonormalize it to initialize $U$. With probability one the Euclidean-Stiefel gradient descent of the eliminated objective remains injective at \emph{all} finite times $t\ge0$, and converges to a background-only minimizing frame. Along this same path,
+\begin{align}
+ h(t)&=\E\|f_t(X)-\E[f_t(X)\mid A]\|^2
+ \le \frac{\|(I-P_A)G\|_F^2}{\sigma_{\min}(P_A G)^2}e^{-4\gamma t},
+ \label{eq:flowres}\\
+ 0&\le\Acc(Y\mid f_t(X)+\xi)-1/K
+ \le \frac{\beta\sqrt{h(t)}}{\sigma\sqrt{2\pi}},
+ \qquad \xi\sim N(0,\sigma^2 I_d),\quad \sigma>0, \label{eq:flownoise}
+\end{align}
+where the independent test noise has fixed $\sigma$ and the evaluator knows the realized code. In the 100-class instance, exact Bayes accuracy stays at 99\% at every finite time and is 1\% at the limiting code. For every fixed positive $\sigma$, the noisy Bayes accuracy instead tends to 1\%.
+\end{proposition}
+
+\begin{proof}
+Where $f$ is injective, its finite distinct codewords remain distinct in an open neighborhood. The conditional-mean head can reconstruct $Tf(X)$ exactly there, so $J=d-\tr(U^\top S U)$, not merely a spectral lower bound. The Euclidean tangent gradient equation for descent is
+$\dot U=2(I-UU^\top)SU$. Its subspace equals that of $W(t)=e^{2tS}G$: on either trajectory the span projection $\Pi$ solves
+$\dot\Pi=2(I-\Pi)S\Pi+2\Pi S(I-\Pi)$ with the same initial projection.
+
+To check that this smooth spectral flow is the actual eliminated flow for every finite time, fix distinct $x,y$ and put $v(t)=e^{2tS}(\varphi(x)-\varphi(y))\ne0$. A collision is equivalent to $v(t)^\top G=0$, since orthonormalizing $W$ right-multiplies by an invertible matrix. In a time chart where $v_i(t)\ne0$, these equations solve for the entire $i$th row of $G$ in terms of the other rows and $t$. Their union over time lies in countably many bounded Lipschitz images of dimension $pd-d+1<pd$: exhaust the open charts by compact intervals away from zero denominators and exhaust the free rows by bounded boxes. There are only finitely many pairs. Thus, on one event of probability one, there is no collision at any finite time. The dimension inequality used here requires $d\ge2$.
+
+Almost surely $P_A G$ has full column rank because $d\le M-1$. Scale $W(t)$ by $e^{-2\alpha^2t}$; its $A$ block is fixed and the complement contracts in operator norm by $e^{-2\gamma t}$. Orthonormalizing by the inverse square root of its Gram matrix gives \eqref{eq:flowres}, invariant to frame rotation. Furthermore
+$\|\dot U\|_F\le 2\|S-\alpha^2 I\|_{\rm op}\sqrt{h(t)}$ is integrable, so the horizontal frame itself converges. Its limit lies in the background subspace and satisfies Theorem~\ref{thm:white}. The exact per-coordinate excess along the trajectory is between $\gamma h(t)/d$ and $(\alpha^2-\alpha^2\beta^2)h(t)/d$.
+
+For \eqref{eq:flownoise}, compare the joint current-class/observation law with the one replacing $f_t(X)$ by $\E[f_t(X)\mid A]$, which is independent of $B$. Conditional on $X$, the total variation of the two equal-covariance Gaussians is $2\Phi(\|f_t-\E[f_t\mid A]\|/(2\sigma))-1$, at most the shift norm divided by $\sigma\sqrt{2\pi}$. Average, apply Cauchy--Schwarz and the refresh identity \eqref{eq:accuracy}. The comparison is between Bayes accuracies under the two population laws.
+\end{proof}
+
+\paragraph{A reproducible trajectory at width 1,000.}
+Index the original backgrounds $0,\ldots,9999$. Use a centered unit background sign $a_1$ that is $+1$ on the first and last quarters, and a standardized ramp $a_2$ in the index. They are orthogonal by reflection, and $a_2$ distinguishes all backgrounds. Complete them to $d$ orthonormal background coordinates. Replace the first by $(a_1+r(t)b)/\sqrt{1+r(t)^2}$, where $b$ is the standardized class-index ramp and $r(t)=e^{-2\gamma t}$; leave the other coordinates fixed. This is the displayed flow from its stated initial frame; $a_2$ reveals $A$ and the first coordinate separates every class at each finite time. Here $h=r^2/(1+r^2)$ and $S_d-S_d^\star=\gamma h/d$ exactly. At $t=400$ in sum-loss time, $h\simeq9.21\cdot10^{-8}$ and the per-coordinate loss excess at width 1,000 is $9.33\cdot10^{-13}$. Exact accuracy is 99\%; with $\sigma=.02$ even revealing $A$ to the decoder bounds next-class accuracy by about 1.021\% (Gaussian decisions between equally spaced class means). The accompanying code evaluates these formulas directly.
+
+\paragraph{A two-successor stochastic update.}
+Draw a fresh stationary center $X$ and two conditionally independent successors $\widetilde X_1,\widetilde X_2$ at each step. Set $w=(\varphi(\widetilde X_1)+\varphi(\widetilde X_2))/\sqrt2$. Stationary marginals give the diagonal terms, and conditional independence gives the cross term, so $\E[ww^\top]=I+T^2$. A streaming PCA-style step \cite{oja} is $U\mapsto\operatorname{qf}((I+\eta ww^\top)U)$, where $\operatorname{qf}$ denotes an orthonormal frame for the columns. For finite nonnegative step sizes fixed in advance (or depending only on draws), each pre-QR factor is invertible. Condition on the draws, whose law is independent of $G$. At each finite step a collision is a nontrivial linear constraint on $G$. A countable union proves injectivity at every finite step almost surely, even for $d=1$. This update uses two successors, not practical LeJEPA, and no stochastic convergence rate or stationary law is claimed.

@@ -1,0 +1,109 @@
+{
+  "n_seeds": 8,
+  "details": [
+    {
+      "seed": 1103,
+      "n_negative_eigenvalues": 4,
+      "min_quadratic_coefficient": -1.3431770641412475,
+      "local_cell_radius": 0.009148487621936137,
+      "fd_radius": 0.002287121905484034,
+      "finite_difference_coefficient": -1.3427894514882484,
+      "exact_finite_radius_coefficient": -1.3427894515222054,
+      "formula_vs_finite_difference_abs_error": 3.395705938658011e-11,
+      "noise_trace": 0.056126863511273904,
+      "noise_trace_negative_subspace": 0.006631473680900981,
+      "noise_fraction_negative_subspace": 0.11815151009763715
+    },
+    {
+      "seed": 2081,
+      "n_negative_eigenvalues": 4,
+      "min_quadratic_coefficient": -0.07958661837895735,
+      "local_cell_radius": 0.005174065857872698,
+      "fd_radius": 0.0012935164644681744,
+      "finite_difference_coefficient": -0.07958616252424056,
+      "exact_finite_radius_coefficient": -0.07958616227335524,
+      "formula_vs_finite_difference_abs_error": 2.5088531252492885e-10,
+      "noise_trace": 0.00512227183673464,
+      "noise_trace_negative_subspace": 0.0007272190978960158,
+      "noise_fraction_negative_subspace": 0.1419719845168556
+    },
+    {
+      "seed": 3109,
+      "n_negative_eigenvalues": 4,
+      "min_quadratic_coefficient": -0.10628132687777264,
+      "local_cell_radius": 0.0023959518986335646,
+      "fd_radius": 0.0005989879746583911,
+      "finite_difference_coefficient": -0.1062811766354193,
+      "exact_finite_radius_coefficient": -0.10628117688168073,
+      "formula_vs_finite_difference_abs_error": 2.462614279163944e-10,
+      "noise_trace": 0.0081184365887189,
+      "noise_trace_negative_subspace": 0.0009735900746031359,
+      "noise_fraction_negative_subspace": 0.11992334533424862
+    },
+    {
+      "seed": 4199,
+      "n_negative_eigenvalues": 4,
+      "min_quadratic_coefficient": -0.0560739770376877,
+      "local_cell_radius": 0.006237622820086896,
+      "fd_radius": 0.001559405705021724,
+      "finite_difference_coefficient": -0.05607364651147343,
+      "exact_finite_radius_coefficient": -0.056073646611275556,
+      "formula_vs_finite_difference_abs_error": 9.980212489768547e-11,
+      "noise_trace": 0.004870589091450099,
+      "noise_trace_negative_subspace": 0.0009188992406619612,
+      "noise_fraction_negative_subspace": 0.18866285441221267
+    },
+    {
+      "seed": 5209,
+      "n_negative_eigenvalues": 4,
+      "min_quadratic_coefficient": -0.07257906153831727,
+      "local_cell_radius": 0.02726310503571077,
+      "fd_radius": 0.003,
+      "finite_difference_coefficient": -0.07257708633461805,
+      "exact_finite_radius_coefficient": -0.07257708634811998,
+      "formula_vs_finite_difference_abs_error": 1.350192180282761e-11,
+      "noise_trace": 0.004903697621667915,
+      "noise_trace_negative_subspace": 0.0006503540248447963,
+      "noise_fraction_negative_subspace": 0.13262522998381548
+    },
+    {
+      "seed": 6287,
+      "n_negative_eigenvalues": 4,
+      "min_quadratic_coefficient": -0.035665903649987125,
+      "local_cell_radius": 0.005472689401367282,
+      "fd_radius": 0.0013681723503418204,
+      "finite_difference_coefficient": -0.03566581210991254,
+      "exact_finite_radius_coefficient": -0.03566581213121858,
+      "formula_vs_finite_difference_abs_error": 2.130604026540084e-11,
+      "noise_trace": 0.0034319930904504296,
+      "noise_trace_negative_subspace": 0.0006618829439024266,
+      "noise_fraction_negative_subspace": 0.19285672390895117
+    },
+    {
+      "seed": 7331,
+      "n_negative_eigenvalues": 4,
+      "min_quadratic_coefficient": -0.0819725867260393,
+      "local_cell_radius": 0.0005232229869069607,
+      "fd_radius": 0.00013080574672674018,
+      "finite_difference_coefficient": -0.08197258469601618,
+      "exact_finite_radius_coefficient": -0.08197258231491619,
+      "formula_vs_finite_difference_abs_error": 2.3810999838502767e-09,
+      "noise_trace": 0.00454309600966011,
+      "noise_trace_negative_subspace": 0.0005819184753042153,
+      "noise_fraction_negative_subspace": 0.1280885268695326
+    },
+    {
+      "seed": 8353,
+      "n_negative_eigenvalues": 4,
+      "min_quadratic_coefficient": -0.14598715560174008,
+      "local_cell_radius": 0.02441814845966197,
+      "fd_radius": 0.003,
+      "finite_difference_coefficient": -0.145980105756591,
+      "exact_finite_radius_coefficient": -0.14598010569116596,
+      "formula_vs_finite_difference_abs_error": 6.542505426310186e-11,
+      "noise_trace": 0.012445743947174175,
+      "noise_trace_negative_subspace": 0.0013713627283112515,
+      "noise_fraction_negative_subspace": 0.11018728443490286
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+\section{Accuracy grids and the critical-width chance gap}\label{app:grid}
+For a finite table, write $n_{zb}$ for the number of background rows whose code equals $z$ in class column $b$. Direct Bayes counting gives
+\begin{equation}\label{eq:count}
+ \Acc(Y\mid f)=\frac{1-\beta}{K}+\frac{\beta}{MK}\sum_z\max_b n_{zb}.
+\end{equation}
+The sum is an integer between $M$ and $MK$, so every attainable accuracy belongs to the grid in \eqref{eq:grid}, regardless of code dimension.
+
+For the reverse inclusion in the white model, we lift the partition construction of Chen \cite[Appendix B.2]{chen}. Merge two distinguished background rows into one group $G$ and keep all other rows separate. For $q\ge2$, split off $q$ table cells as singletons in their respective rows while leaving at least one cell per row; require class zero in both distinguished rows to be split off. Let $g(A,B)=C(A)(K\mathbf1_{B=0}-1)$, with $C=\pm1$ on the two distinguished rows and zero elsewhere. For $q=0,1$, group these two rows by the sign of $C(A)v(B)$, where $v$ is the balanced class sign, and keep all other rows unsplit. Split one cell of this partition for $q=1$. In this second case set $g=Cv$. Every partition $P$ obtained in this way refines $G$, has $M+q$ nonempty cells, and has no repeated class within a cell. In both constructions, $g$ is a nonzero interaction mode constant on each $P$ cell.
+
+Add a small distinct perturbation to each $P$ cell value, subtract its conditional mean given $G$, and standardize the resulting function $V_\delta$. As $\delta\downarrow0$, $V_\delta\to g/\|g\|_2$; for appropriately small positive $\delta$, the pair $(G,V_\delta)$ identifies $P$ exactly. Take orthonormal centered functions $U_1,\ldots,U_d$ of $G$ with $U_2$ injective on the groups. This is feasible for $2\le d\le M-2$. Define
+\[
+ f=(\sqrt{1-t^2}U_1+t V_\delta,\ U_2,\ldots,U_d).
+\]
+It is jointly white, and for $t>0$ its partition is exactly $P$. The self-adjoint $T$ preserves functions of $G$, so $\E[TV_\delta\mid P]$ is orthogonal to every $U_j$. Hence the true optimized prediction loss has excess
+\[
+ e=\frac{t^2}{d}\big[\alpha^2-\|\E[TV_\delta\mid P]\|_2^2\big].
+\]
+The bracket tends to $\kappa=\alpha^2(1-\beta^2)$ as $\delta\downarrow0$. Choose $\delta$ so that the bracket exceeds $de$, then solve for $0<t<1$. This proof does not assume continuity of a refitted prediction head across a collision; the partition $P$ is fixed for $t>0$. The scalar case already appears in \cite{chen}.
+
+At $d=M-1$, a chance code independent of $B$ has the same multiset of $M$ vectors in every class column. Covariance $I_d$ forces every column to use all vertices of a common regular simplex: its centered vertex matrix $Q$ has $QQ^\top=M I_d$ and $Q\mathbf1=0$, so $Q^\top Q=M I_M-\mathbf1\mathbf1^\top$. Consequently, each class column is a permutation $P_b$ of the same vertices. Write $D=K^{-1}\sum_b P_b$. Given one vertex, the expected row-mean vertex is represented by $D^\top D$; the class-only component of the code is zero. Thus the optimal conditional predictor acts on the centered vertex space as $\alpha[\beta I+(1-\beta)D^\top D]$. If $s_i$ are its $D^\top D$ eigenvalues on the centered space and $x_i=1-s_i$, the excess equals
+\[
+ \frac{\alpha^2}{d}\sum_i\ell(x_i),
+ \qquad \ell(x)=2(1-\beta)x-(1-\beta)^2x^2.
+\]
+If any two class permutations differ, then
+\[
+ \sum_i x_i=K^{-2}\sum_{b,b'}d_H(P_b,P_{b'})
+ \ \ge\ x_0=4(K-1)/K^2 .
+\]
+Indeed, two distinct permutations differ in at least two rows and there are at least $2(K-1)$ ordered pairs of different permutations. Choose $0\le y_i\le x_i$ with $\sum_i y_i=x_0$. Monotonicity and $\sum_i y_i^2\le x_0^2$ give $\sum_i\ell(x_i)\ge\ell(x_0)$. Equality is attained by one transposition in one class column only, yielding one nonzero $x_i=x_0$. Thus the smallest positive excess of an exactly chance code at $d=M-1$ is
+\[
+ \frac{\alpha^2}{M-1}\ell(4(K-1)/K^2)=7.91940790079\cdot10^{-8}
+\]
+in the main instance. Chance is therefore impossible at excess exactly $10^{-10}$, although it is attained at zero excess and hence within a budget of $10^{-10}$.
+
+\section{Attainment in the finite spherical model}\label{app:softtechnical}
+It suffices to restrict to background tables. There $F_d=c(1-\alpha)V+\lambda R_d$, so centered tables in a minimizing sequence are bounded. At $d=1$ the grid has a common translation period $16\pi/5$, which gives a bounded representative for the mean. For $d\ge2$, the projection of a uniform direction onto a fixed axis has an integrable density. Thus the sphere average of $\cos(tu^\top(m+z))$ tends to zero as $\|m\|\to\infty$, for nonzero $t$ and bounded $z$. The moduli $|\phi_j|^2$ are invariant under translation. If a minimizing sequence has unbounded means, take a convergent centered subsequence. For its limiting centered table $z$, consider all shifts $m=-z(A_0)$. Averaging the objective's weighted real characteristic function over $A_0$ gives $\sum_{j\ne0}w_jp_j\E_u|\phi_{z,j}|^2\ge0$. At least one finite shift therefore has cost no greater than the escaping limit, so a minimum is attained. If the means are bounded, ordinary continuity gives attainment directly.
+
+Zero minimizes the loss among constants. At the balanced background table with entries $\pm s v$, $\|v\|=1$, its cost difference from zero is
+\[
+ \frac{s^2}{d}\left[c(1-\alpha)-\lambda\sum_{j\ne0}w_j t_j^2((N-1)-Np_j)\right]+O(s^4).
+\]
+The bracket is negative at the stated parameters (the contributions of $j=\pm1$ suffice), proving nonconstancy.
+
+\section{Fixed-batch full covariance rank}\label{app:rank}
+Write $a_0=c(1-\alpha)$. In a nonatomic background that refreshes as a whole, any probability law on $\R^d$ is realized by a measurable map of the background. Thus the minimum over background-only encoders equals the minimum of $L_d(\nu)=a_0\Var_d(\nu)+\lambda R_d(\nu)$ over probabilities with finite second moment. The equal-law comparison is implicit in \cite[Proposition 1]{chen}. We show that the minimizing laws have full covariance rank without a Gaussian constraint.
+
+Mean escape along a minimizing sequence is impossible at the fixed numerical constants: centered variance is bounded, hence every nonzero-frequency averaged real characteristic function goes to zero if the mean diverges. Dropping the nonnegative $(N-1)|\phi_j|^2$ term in the escape limit gives a lower value bound that exceeds the score of the zero constant by
+\[
+ \lambda\sum_{j\ne0}w_j[2Np_j-(N-1)]>2.7 .
+\]
+Consequently, second moments are uniformly bounded. Weak compactness and convergence of the means follow, $R_d$ is continuous by dominated convergence, and the variance is lower semicontinuous. The infimum over probability laws is therefore attained.
+
+A rank-at-most-one law cannot minimize even at the original $M$ in $d\ge3$. On its supporting line, two positive frequencies $t_1,t_2=2t_1$ sample the same characteristic modulus at different arguments. On $|v|\le t_1/\sqrt d$, the density of the rescaled first sphere coordinate at $t_1$ is at least the density at $t_2$. The latter assigns this interval mass at least $3/16$, by the monotone sphere-coordinate density, its variance $1/d$, and Chebyshev on the interval four times as long. Applying two squared errors and their negative-frequency copies gives excess over $\lambda R_{\mathrm{base}}$ of at least $\lambda(N-1)w_2(3/16)(q_1-q_2)^2>0.02678$. This exceeds the cost of the Gaussian comparator in \eqref{eq:gaussbound} (and its continuous limit).
+
+Let $m$ be the mean and $S$ be the linear span of the centered support of a minimizing law $\nu$. Any rotation $U$ fixing $m$ leaves its variance unchanged, and rotational invariance gives $R_d(U_\#\nu)=R_d(\nu)$. Replacing $\nu$ by $(\nu+U_\#\nu)/2$ strictly decreases the regularizer if characteristic functions differ at a node on any open set of directions, by strict convexity of the $(N-1)|\phi|^2$ term. A normal direction to $S$ has characteristic modulus 1; a sufficiently small same-latitude tilt into a direction with positive variance has modulus less than 1, by the quadratic characteristic expansion. For $m=0$ the latitude restriction disappears. For $m\ne0$ and $2\le\dim S\le d-2$, choose the normal and a nonzero direction in $S$ both orthogonal to $m$. For $\dim S=d-1$ with a normal not parallel to $m$, rotate that normal along a nonzero tangent orthogonal to it and $m$. These arguments exclude every deficient rank except possibly $\dim S=d-1$ with $S=m^\perp$.
+
+In the exceptional case, average over rotations fixing $m$ to obtain a minimizing $m+Y$ with $Y$ radial on $m^\perp$. Put $n=d-1$ and $s=\|m\|>0$. By comparison with an exact standard Gaussian and the completed-square representation,
+\[
+ \E\|Y\|^2\le C_0d,\qquad
+ C_0=1+\lambda\sum_{j\ne0}w_jp_j^2/[(N-1)a_0]<6/5 .
+\]
+Write $\chi(r)=\E\Omega_n(r\|Y\|)$ where $\Omega_n$ is the characteristic function of a unit-sphere coordinate in dimension $n$. Its differential equation
+$\Omega_n''+(n-1)\Omega_n'/r+\Omega_n=0$ follows by integration by parts in the sphere-coordinate density. Then $z=r^{(n-1)/2}\Omega_n(r)$ satisfies
+$z''=[(n-1)(n-3)/(4r^2)-1]z$. Near zero, $z$ is positive and increasing, so it cannot have a first zero before
+$T=\sqrt{(n-1)(n-3)}/2$. Therefore
+$\chi(r)\ge-C_0 d r^2/T^2$ by Markov's inequality. At $r\le t_1$ the cosine quadratic bound improves this to $\chi(r)\ge1-C_0d t_1^2/(2n)$.
+
+Moving the law $m+Y$ to $Y$ preserves variance and the moduli of its characteristic function. Write $X_u=u^\top m/s$. The improvement from the real linear penalty term is bounded below by
+\[
+ 4\lambda N\E_u[1-\cos(t_1 s X_u)]\left[
+ w_1p_1\{1-C_0 d t_1^2/(2n)\}-
+ \frac{C_0d}{T^2}\sum_{j=2}^8 w_jp_j j^2t_j^2\right].
+\]
+Here $t_j=j t_1$ and $1-\cos(jx)\le j^2(1-\cos x)$. The first factor is positive since the sphere coordinate has a density, and the bracket is positive for all $d\ge64$ by $w_1p_1>0.4$, $C_0<1.2$, and $\sum_{j=2}^8 w_jp_j j^2t_j^2<2$. Centering strictly improves the presumed optimum, a contradiction.
+
+Finally, a sequence of rank-deficient laws cannot approach the continuous optimum. Its means and second moments are bounded as above; take a weak subsequence with converging means and unit normals $n_j\to n$. For centered variables $Y_j$, $\E(n^\top Y_j)^2\le\|n-n_j\|^2\E\|Y_j\|^2\to0$, and lower semicontinuity places the limit in a hyperplane. This contradicts full rank of every continuous minimizer. Approximate a minimizing continuous law by equally weighted empirical tables, converging weakly and in second moments. For all sufficiently large $M$, the table beats every rank-deficient law, and the original finite row-replacement margin is positive. This proves the proposition without replacing the finite training batch by an infinite batch.
+
+\section{Shared batch normalization estimates}\label{app:bn}
+Published pseudocode applies a mean reduction and per-view SIGReg, while the minimal example \cite{minimal} contains a projector that flattens views and instances into a shared BatchNorm. The resulting embeddings need not be iid across the examples in a view. Even if two raw single-view marginal laws coincide, their normalized laws can differ. Hence Theorem~\ref{thm:soft} does not itself apply to that architecture.
+
+We now use the same batch to estimate the normalization statistics and to evaluate the loss. With the affine parameters fixed and the raw activations sufficiently small, every minimizing table still depends only on the background.
+
+\begin{theorem}[Shared batch normalization]\label{thm:bn}
+Fix the main $M,K,N,\alpha,\beta,\lambda$ and grid. Let $f$ range over all tables with entries in $[-1,1]^d$, and use raw activations $s f$. For each batch, normalize each coordinate over all $2N$ records using their shared empirical mean and population-divisor variance plus a fixed $\epsilon>0$, with no learnable affine parameters. Use the same pair-center loss and average per-view empirical SIGReg on their normalized values. If $0<h=s/\sqrt\epsilon\le\min(10^{-4},d^{-1/4})$, the population objective attains its minimum; every minimizing raw table is nonconstant and background-only. The readout remains at chance even if it sees the normalized representation, since all background variables from the batch are independent of the considered future label.
+\end{theorem}
+
+\paragraph{Proof strategy.} The quadratic term in $h$ is $A_0 V-B_0 C$, with
+\[
+ A_0=c+\lambda\sum_j w_jt_j^2[1-N(1-p_j)-p_j/2],\qquad
+ B_0=c+\frac{\lambda}{2}\sum_j w_j p_jt_j^2 .
+\]
+The same row replacement improves this term by at least
+$[B_0(\alpha-\beta)+(A_0-\alpha B_0)/M] H$.
+In the stated instance the bracket is $0.00150733029\ldots$, strictly positive. An absolute $O(h^4)$ would not suffice since $H$ can be arbitrarily small. Instead, permutation symmetry about the row mean cancels the first variation on the original table, and the random row substitution has mean-zero first variation on its side. The bounded Hessian remainder gives a comparison error at most $45065 h^4 H$. A small nonzero balanced background table also beats constants. The derivative bounds follow below. With a unit-ball constraint instead, the fourth-order comparison gives positive-definite raw and scored covariances at sufficiently small nonzero radius; isotropy holds in the rescaled limit as the radius tends to zero.
+
+Write $y_i=f(X_i)-\overline f_\mathrm{batch}$ and $q_k=(2N)^{-1}\sum_i y_{ik}^2$. The transformation is
+\[
+ z_{ik}(h)=h y_{ik}(1+h^2 q_k)^{-1/2}.
+\]
+For a direction $u$, let $v$ and $k$ be the variance and cross-view covariance of the raw projection. The shared batch mean has variance $v_m=(v+k)/(2N)$; within a single view the centered sample second moment has expectation $v-v_m$, and the squared view mean has expectation $v/N-v_m$. Expanding its empirical characteristic function to second order in $h$ therefore yields the coefficient $v[1-N(1-p_j)-p_j/2]-kp_j/2$ in $N|\hat\phi_j-p_j|^2$ at each node (with factor $t_j^2$). Averaging over $u$ gives $A_0 V-B_0 C$ on adding the alignment term. In the alignment term the common batch mean cancels in the difference. The derivative of the denominator does not contribute at order $h^2$.
+
+We give explicit Hessian constants for the remainder after this quadratic. In a fixed batch, let $\|\cdot\|_\mathrm{bat}$ be the RMS norm across all examples and coordinates, and $\|\cdot\|_\mathrm{col}$ the RMS norm in one coordinate. The batch-centering operator $P$ is an orthogonal projection. On the raw cube $q_k\le1$. For $k_h(q)=(1+h^2q)^{-1/2}$, the bounds $|k_h-1|\le h^2/2$, $|k_h'|\le h^2/2$, and $|k_h''|\le3h^4/4$ give, for each column and a direction $r$,
+\[
+ \|z\|_\mathrm{col}\le h,\quad \|Dz\|_\mathrm{col}\le2h\|r\|_\mathrm{col},\quad
+ \|Dz-hPr\|_\mathrm{col}\le\tfrac32 h^3\|r\|_\mathrm{col},\quad
+ \|D^2z[r,r]\|_\mathrm{col}\le6h^3\|r\|_\mathrm{col}^2 .
+\]
+Also $\max_i\|z_i\|/\sqrt d\le2h$ and $\|D^2z[r,r]\|_\mathrm{bat}\le6h^3\sqrt d\,\|r\|_\mathrm{bat}^2$. The centered alignment and quadratic expansion of the cosine score together are a coordinate-separable quadratic form of operator norm at most $1+2\lambda N W$. Replacing $hy$ by $z(h)$ in this form changes the Hessian by at most $21(1+2\lambda N W)h^4\|r\|_\mathrm{bat}^2$: the $Dz$ difference costs 9 times the operator-norm factor, and the $zD^2z$ term costs 12 using column separability.
+
+The cosine remainder $r_4(x)=\cos x-1+x^2/2$ has $|r'_4(x)|\le |x|^3/6$ and $|r''_4(x)|\le x^2/2$. The sphere fourth-moment identity bounds $\E(u^\top a)^2(u^\top b)^2\le3\|a\|^2\|b\|^2/d^2$ and, by H\"older, $\E|u^\top a|^3|u^\top b|\le3\|a\|^3\|b\|/d^2$. The Hessian through $z$ is therefore at most $24t_j^4(1+h^2\sqrt d)h^4\|r\|_\mathrm{bat}^2$ for a single record and $384t_j^4(1+h^2\sqrt d)h^4\|r\|_\mathrm{bat}^2$ for a pairwise difference. The single-record coefficient in the penalty has absolute value $2p_j\le2$; the pairwise difference coefficient is one. With $h^2\sqrt d\le1$ the combined remainder bound is
+\[
+ \big[21(1+2\lambda NW)+864\lambda N\sum_jw_jt_j^4\big]h^4\|r\|_\mathrm{bat}^2.
+\]
+Every marginal record in a batch is uniform in the input table, so averaging the square norm over batches gives exactly the table RMS norm. The rational interval checks bound the displayed constant by $45065$.
+
+To apply Taylor's formula in the raw table, expand about the row-mean table $\bar f$. At $\bar f$ the residual's gradient is constant over each row's class columns, by simultaneous category-permutation symmetry of the data and the objective. Hence the gradient term against $f-\bar f$ vanishes. For the random substitution $g$ it vanishes in expectation, since $\E_J(g-\bar f)=0$. Both residual squared norms are $H$ after averaging the substitution, so the two half-Hessian remainders total at most $45065h^4H$. With the explicit margin of Theorem~\ref{thm:bn} there is a strict improvement for every $H>0$. The box is compact and invariant under row means and substitution, so its global minimum exists. At zero the remainder's gradient is zero. Relative to the zero table, a balanced one-coordinate background sign has loss difference bounded by $h^2(A_0-\alpha B_0)/d+45065 h^4/(2d)$, which is negative.
+
+For the full-rank version impose joint raw whitening and let $d\le M-1$. It has a compact feasible set with per-entry bound $\sqrt{MK}$. For each fixed $d$, choose a sufficiently small $h>0$. If $H\le1/(2d)$, set $U=\E[f\mid A]$, $E=\E[(f-U)(f-U)^\top]$ and replace with $g=(I-E)^{-1/2}U$. It is background-only and white, and $\|g-U\|\le2dH$ in the table RMS norm. The quadratic gain is at least $B_0(\alpha-\beta)H$. The remainder change from $f$ to $U$ is $O(h^4H)$ by symmetry, and from $U$ to $g$ is also $O(h^4H)$ by a uniform gradient bound on the larger raw box. If $H>1/(2d)$, a fixed white background comparator and the uniform $O(h^4)$ remainder suffice. Thus all optima have a full-rank raw covariance and discard the task, while the same feasible class can carry the standardized current label as one coordinate. The shared-BN training output is also full-rank for sufficiently small $h$: its leading covariance is $h^2[1-(1+\alpha)/(2N)]I_d$ on any such optimum. Fixed-statistics evaluation is a nonzero affine rescaling of the raw white table.
+
+\input{bn_fourth_order}
+
+\section{Two-sign dynamics and synthetic controls}\label{app:dynamics}
+\paragraph{Changing the hypothesis class.}
+If the only linear input feature of $A$ is one centered scalar and $B$ is an orthogonal one-hot class representation, any white linear $d$-coordinate embedding has at most one slow pure-background mode. A piecewise-linear network on the same scalar can realize $d$ independent background functions on $M$ distinct inputs for $d\le M-1$ (interpolation on ordered points with shared ReLU hinges). When $2\le d\le\min(K,M-1)$, both classes are feasible and the larger class admits a strictly lower alignment loss while permitting the task to be absent. At $d=1$ the linear class can already use the slow scalar. This is an expressivity comparison, not a description of SGD selecting that optimum.
+
+\paragraph{Changing the optimizer with fixed represented functions.}
+For a normalized two-sign model, we compare population and finite-batch updates at the same initialization, then vary the depth of the parameterization without changing the represented functions. The objective is spectral alignment, related to streaming eigenspace estimation \cite{oja}; it differs from Chen's moving-teacher model \cite{chen} and from the models of deep linear optimization in \cite{saxe,gunasekar}. The step and depth calculations follow below; Appendix~\ref{app:stationary_scaling} treats the small-step stationary law.
+
+Let $A,B$ be independent balanced signs, with the same refresh rates. The binary task baseline is $1/2$ (not the 100-class baseline). Use $w\in S^1$ and half-Rayleigh objective $w^\top D w/2$ with $D=\operatorname{diag}(\alpha,\beta)$. A batch retraction step projects $\bar S w$ to the tangent, where $\bar S$ is the average of $(xx'^\top+x'x^\top)/2$, then normalizes. At $w=e_A$ this gives
+\[
+ w^+=\frac{(1,\eta\bar s)}{\sqrt{1+\eta^2\bar s^2}},
+ \qquad s=(A B'+A'B)/2,\quad
+ \E s=0,\quad \E s^2=(1+\alpha\beta)/2 .
+\]
+The loss of unhalved correlation is $(\alpha-\beta)\eta^2\bar s^2/(1+\eta^2\bar s^2)$. Exact Bayes readout succeeds at $(1+\beta)/2$ whenever $0<|\eta\bar s|<1$. With fixed Gaussian readout noise, the expected gain above chance is bounded by
+$\beta\eta\sqrt{(1+\alpha\beta)/(2n)}/(\sigma\sqrt{2\pi})$ for batch size $n$, by revealing $A$ and applying the two-Gaussian test.
+
+To describe the invariant laws, use projective angles $\theta$ modulo $\pi$. The map of any support batch is $\theta\mapsto\theta+\arctan(\eta g(\theta))$ where $g$ averages functions in $\{\pm\sin 2\theta,\pm\cos 2\theta\}$. For $0<\eta<1/2$, all maps are orientation-preserving homeomorphisms. A Feller transition on the compact circle has an invariant law (take weak limits of Ces\`aro averages). If an invariant law had atoms, the finite nonempty set of its maximal-mass atoms would be invariant under each support map: stationarity forces every preimage of such an atom to have the same maximal mass. The all-$\operatorname{diag}(1,-1)$ batch has positive probability and a map with no periodic points outside the coordinate axes; every off-axis point strictly moves toward the background axis without crossing it. The all-$g=\cos 2\theta$ batch also has positive probability, but sends each axis to an off-axis point, a contradiction. Thus every invariant law is non-atomic. Conditional on the realized $w$, collisions of the four codes occur at only finitely many projective angles, with zero mass under any invariant law. This argument uses only invariance; convergence from a given initial state and uniqueness are separate questions. Appendix~\ref{app:stationary_scaling} treats noisy readout in the small-step limit. At fixed positive step size, neither background optimum can be an almost sure limit, as an event that moves it a fixed distance recurs infinitely often over independent batches.
+
+To isolate depth at the same represented function class, use two independent $L$-fold scalar products $u=\prod_\ell a_\ell$ and $v=\prod_\ell b_\ell$ and let $w=(u,v)/\|(u,v)\|$. In positive layer-balanced gradient flow, $x=a_\ell^2$ and $y=b_\ell^2$ satisfy $x+y=S_0$ and
+\[
+ \dot y=-2(\alpha-\beta)\frac{x^L y^L}{(x^L+y^L)^2}.
+\]
+Consequently the normalized class coefficient $|w_B|$ vanishes exponentially at $L=1$ and obeys $|w_B|\asymp t^{-L/[2(L-1)]}$ for $L>1$. The equilibrium code is the same, and away from collisions finite-time exact readout can still distinguish both signs. For fixed readout noise $\sigma>0$, the gain above chance as the task coefficient tends to zero is of order $|w_B|$, with constants allowed to depend on $\sigma$: the conditional observations are opposite shifts of a symmetric two-Gaussian mixture, whose density at zero is positive (giving a sign-threshold lower bound); the Gaussian TV bound gives the upper bound. The depth dependence here comes from the parameterization; the objective is unchanged.
+
+\input{empirical_results}
+\FloatBarrier
+\input{rank_certificate_table}
+\input{lean_scope}
+
+
+\input{transition_perturbations}
+\input{additional_controls}
+
+\input{stationary_scaling}
+\FloatBarrier
+
+\input{white_trace_flow}

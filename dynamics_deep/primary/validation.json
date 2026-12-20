@@ -1,0 +1,38 @@
+{
+  "linear_full": 1.187530046086599e-10,
+  "linear_batch": 1.1999384125216395e-11,
+  "lifted_linear_full": 3.368816770682459e-11,
+  "lifted_linear_batch": 6.760222590052045e-12,
+  "relu_generic_full": 3.11430932041154e-11,
+  "relu_generic_batch": 3.2432446051694486e-11,
+  "relu_background_init_full": 8.125316218465795e-11,
+  "relu_background_init_batch": 2.756591829800037e-11,
+  "operator_vs_dense_max_abs": 5.204170427930421e-18,
+  "relu_constructed_witness": {
+    "pop_loss": 0.029999999999999992,
+    "background": 0.9999999999999998,
+    "task": 5.055566104016494e-34,
+    "interaction": 5.055566104016494e-34,
+    "task_dependent": 1.0111132208032988e-33,
+    "var_sum": 0.9999999999999998,
+    "whiten_max_abs": 1.3322676295501878e-15,
+    "algebra_loss_abs_error": 2.7755575615628914e-17,
+    "raw_cov_min_eig": 0.9999999999999988,
+    "raw_cov_max_eig": 1.0000000000000018,
+    "raw_cov_cond": 1.000000000000003
+  },
+  "linear_constructed_witness": {
+    "pop_loss": 0.12000000000000008,
+    "background": 0.25,
+    "task": 0.7500000000000006,
+    "interaction": 1.0679429244985973e-31,
+    "task_dependent": 0.7500000000000006,
+    "var_sum": 1.0000000000000004,
+    "whiten_max_abs": 1.1102230246251565e-15,
+    "algebra_loss_abs_error": 2.7755575615628914e-17,
+    "raw_cov_min_eig": 0.9999999999999987,
+    "raw_cov_max_eig": 1.0000000000000013,
+    "raw_cov_cond": 1.0000000000000027
+  },
+  "whitening_uses_no_ridge": true
+}

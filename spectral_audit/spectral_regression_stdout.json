@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "model": {
+    "M": 6,
+    "K": 4,
+    "alpha": 0.995,
+    "beta": 0.98989898989899
+  },
+  "dValidated": 23,
+  "spectralMaxError": 4.440892098500626e-16,
+  "whitenMaxError": 7.494005416219807e-16,
+  "thresholds": [
+    {
+      "d": 5,
+      "S": 0.009974999999999956,
+      "q": 0
+    },
+    {
+      "d": 6,
+      "S": 0.01166249829949284,
+      "q": 18
+    },
+    {
+      "d": 8,
+      "S": 0.013771871173860029,
+      "q": 18
+    },
+    {
+      "d": 23,
+      "S": 0.024273580668343397,
+      "q": 18
+    }
+  ],
+  "transitionGrid": [
+    {
+      "d": 6,
+      "currentClassGroups": 2,
+      "nextClass": 0.4974747474747475,
+      "loss": 0.011662498299493063
+    },
+    {
+      "d": 6,
+      "currentClassGroups": 3,
+      "nextClass": 0.744949494949495,
+      "loss": 0.011662498299492952
+    },
+    {
+      "d": 6,
+      "currentClassGroups": 4,
+      "nextClass": 0.9924242424242425,
+      "loss": 0.01166249829949284
+    },
+    {
+      "d": 7,
+      "currentClassGroups": 3,
+      "nextClass": 0.744949494949495,
+      "loss": 0.012867854227702424
+    },
+    {
+      "d": 7,
+      "currentClassGroups": 4,
+      "nextClass": 0.9924242424242425,
+      "loss": 0.012867854227702424
+    },
+    {
+      "d": 8,
+      "currentClassGroups": 4,
+      "nextClass": 0.9924242424242425,
+      "loss": 0.013771871173860029
+    }
+  ],
+  "gridChecks": 57,
+  "maxGapError": 3.920475055707584e-16,
+  "gridWhitenError": 1.0547118733938987e-15,
+  "gridEpsilonTimesD": 0.018108538082848583,
+  "endpoint": {
+    "M": 4,
+    "K": 3,
+    "cases": 576,
+    "minPositiveByExhaustiveEnumeration": 0.005899471415320656,
+    "theoremPrediction": 0.005899471415321237,
+    "originalPrediction": 7.919407900788942e-8
+  }
+}

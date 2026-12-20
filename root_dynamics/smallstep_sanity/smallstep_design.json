@@ -1,0 +1,28 @@
+{
+  "alpha": 0.9,
+  "beta": 0.6,
+  "n": 8,
+  "gap": 0.30000000000000004,
+  "nu": 0.77,
+  "seed": 2026122002,
+  "replicas_per_start": 192,
+  "starts": [
+    "background axis",
+    "task axis",
+    "uniform"
+  ],
+  "etas": [
+    0.12,
+    0.06,
+    0.03,
+    0.015,
+    0.0075
+  ],
+  "horizon_ceil": "70.0/(gap*eta)",
+  "analytic_limit_second_moment": 0.16041666666666665,
+  "c_noise_ratio": 0.4005204946899305,
+  "analytic_limit_next_label_accuracy": 0.65,
+  "scope": "finite-time sanity check, not a stationarity test",
+  "runtime": "3.12.16",
+  "numpy": "2.3.5"
+}

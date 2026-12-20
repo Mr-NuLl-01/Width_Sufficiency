@@ -1,0 +1,10 @@
+\section{A fixed prediction target can force recovery}\label{sec:anchor}
+Let $q(B)$ be a centered unit-variance scalar function taking distinct values on the $K$ classes. From the whitened vector $f$, let a linear auxiliary decoder predict $q(B')$. Add its squared prediction error to \eqref{eq:S} with weight $\omega$. The statistic $q$ is fixed before training. For $1\le d\le M-1$, the exact threshold is
+\[
+ \omega_\star=\frac{\alpha^2-\beta^2}{d\beta^2}.
+\]
+Below it all optimal codes are still background-only; above it every optimal code contains $q(B)$ and reaches the full-observation Bayes accuracy. At equality both extremes are possible. This specializes the fixed-target principle of \cite[Thm.~6]{chen}; the spectral comparison below gives the exact dependence on width. Indeed, the augmented optimized loss is bounded below by a constant minus
+$\tr[P_f(T^2/d+\omega\beta^2 q\otimes q)]$ for the coordinate-span projector $P_f$. Its eigenvectors can be chosen $T$-invariant, so the bound is attained. The distinguished class direction crosses the background eigenvalue exactly at $\omega_\star$.
+
+Changing the auxiliary decoder to \emph{all} measurable functions produces a different result: with any $\omega>0$ the combined infimum is the sum of the two separate minima, but is not attained at $d\le M-1$. For example, replace one white background coordinate $u(A)$ by $\sqrt{1-t^2}\,u(A)+tq(B)$ and leave the other coordinates unchanged. For sufficiently small $t>0$ the clusters for distinct values of $u(A)$ do not overlap, so the new coordinate identifies $B$. The Bayes mean $\beta q(B)$ of the fixed target can then be read exactly; a linear self-prediction rule approaching the original background rule shows that the prediction loss approaches its minimum as $t\downarrow0$. Equality in the two minima simultaneously is impossible, because every exact self-prediction minimizer loses the class. The measurable decoder can read the class from offsets that vanish along the minimizing sequence.
+

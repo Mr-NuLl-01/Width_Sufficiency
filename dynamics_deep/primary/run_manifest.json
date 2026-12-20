@@ -1,0 +1,20 @@
+{
+  "n_run": 64,
+  "n_completed": 64,
+  "n_failed": 0,
+  "step_counts": 3000,
+  "test_data": {
+    "noise_per_state": 32,
+    "seed": 27173
+  },
+  "sha256": {
+    "design.json": "7b76b34a68fd560343754ee2dd83f6fc928d64003823195faedec35f7bad795d",
+    "endpoints.csv": "dcc9ee95e653ff422fc90179722ac919cb7041dd0934056c701c892e0db2b3b3",
+    "paired_deltas.csv": "5401d5947f76e1b2472dd0c78d633b06da59212498bed9e5caf15a0df08969a6",
+    "paired_summary.csv": "5e5d083cc5a012e043248158b9a6ef99d7d1e69fb547ef9a89aed4f0e2189d06",
+    "summary.csv": "85b4143b84f134ed774599d064a0ae22b2a77ffb58d4f5924c507998efe427ef",
+    "tables_and_params.npz": "403ce50f33f08af1e99d962df83b555cfbb219d962007941b22f505067198f2a",
+    "traces.csv": "94c8c3c730758cf2e7bb4fc34a44e04801b2962b30a9ed37f12083db056696b5",
+    "validation.json": "c4d7e60356b9b8dffc9a6efb3915038f7e5c8cee7d07a59906b6cb66a63b91ba"
+  }
+}

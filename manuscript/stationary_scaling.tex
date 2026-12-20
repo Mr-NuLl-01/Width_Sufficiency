@@ -1,0 +1,47 @@
+\section{Stationary small-step scaling in the two-sign control}\label{app:stationary_scaling}
+Take fresh independent batches at every step. Fix the batch size $n$ and $0<\beta<\alpha<1$, and let $\eta$ tend to zero. Set $\Delta=\alpha-\beta$ and $\nu=(1+\alpha\beta)/2$. Let $\pi_\eta$ be any invariant law of the projective retraction update in Appendix~\ref{app:dynamics}. No finite-step uniqueness or mixing is assumed. For a representative $\theta\in(-\pi/2,\pi/2]$ around the background axis,
+\begin{equation}\label{eq:oupaper}
+ \theta/\sqrt\eta \ \Longrightarrow\
+ N\!\left(0,\frac{\nu}{2n\Delta}\right)\qquad\text{under }\pi_\eta .
+\end{equation}
+
+\paragraph{Selection of the background axis.}
+Appendix~\ref{app:multi} gives $\E_{\pi_\eta}\sin^2(2\theta)=O(\eta)$, which by itself permits mass near either axis. To select the slow axis, put $x=\cos^2\theta$, $\epsilon=a\eta$ with $a\ge1/\Delta$ fixed, and $G(\theta)=\log(x+\epsilon)$. If $g$ is the sampled angular gradient, then
+\[
+ G'\E g=\frac{2\Delta x(1-x)}{x+\epsilon},\qquad
+ \frac{G''}{2}=\frac{\epsilon(1-2x)-x}{(x+\epsilon)^2}.
+\]
+Indeed, $g$ is an average of two types of terms with uncorrelated sine and cosine coefficients, with cosine coefficient variance $\nu/n$. For $x\le1/8$, this gives $\E g^2\ge(9/16)\nu/n\ge9/(32n)$. Taylor expansion in $\arctan(\eta g)$ has uniform remainder $O(\eta^{3/2})$ when replacing the first two powers by $\eta g$ and $\eta^2g^2$; one can use $|x'|\le2\sqrt x$, $|x''|\le2$, $|x'''|\le8\sqrt x$ to bound $\|G'''\|_\infty=O(\epsilon^{-3/2})$.
+
+If $x\le\epsilon/2$ and $\eta$ is sufficiently small, the second derivative term contributes a positive constant times $\eta$ because $\epsilon(1-2x)-x\ge\epsilon/4$ and $x+\epsilon\le3\epsilon/2$. If $\epsilon/2\le x\le1/8$, the first term of the drift is at least $7\eta\Delta/12$ and the second is at least $-\eta/(4a)$, using $x/(x+\epsilon)^2\le1/(4\epsilon)$. Hence the conditional drift is bounded below by a positive constant times $\eta$ on $x\le1/8$. On $x>1/8$, the one-step angular distance is at most $\eta$ so local derivatives stay bounded independently of $\epsilon$; there the first-order drift is nonnegative and other terms can lower it by at most $O(\eta^2)$. Invariance now gives $\pi_\eta(x\le1/8)=O(\eta)$. On $x>1/8$, $1-x\le8x(1-x)$, so $\E_{\pi_\eta}\sin^2\theta=O(\eta)$. Constants here may depend on the fixed batch size and rates.
+
+\paragraph{Rescaled invariant law.}
+The second-moment bound implies tightness of $u=\theta/\sqrt\eta$, since $\theta^2\le(\pi/2)^2\sin^2\theta$. For a smooth compactly supported test $\varphi(u)$, as $\eta\downarrow0$ a one-step change near its support has mean $-\eta\Delta u+o(\eta)$, second moment $\eta\nu/n+o(\eta)$, and third absolute moment $O(\eta^{3/2})$, uniformly over compact sets of $u$. These follow from $\E g=-\Delta\sin(2\sqrt\eta\,u)/2$, $g$ at $\theta=0$ being the off-diagonal batch average, and the retraction formula. Far from the support both values of the test are zero; a representative-angle wrap at $\pm\pi/2$ never enters its support. The rescaled generators therefore converge on these tests. For any subsequential weak limit $\mu$, the invariant equation gives
+\[
+ \int\left[-\Delta u\,\varphi'(u)+\frac{\nu}{2n}\varphi''(u)\right]\,d\mu(u)=0 .
+\]
+The uniform second-moment bound permits testing with cutoff complex exponentials, then removing the cutoff. The resulting characteristic function satisfies $-\Delta t\psi'(t)-(\nu/2n)t^2\psi(t)=0$ and $\psi(0)=1$, proving \eqref{eq:oupaper} for every family of invariant laws.
+
+\paragraph{Convergence of the second moment.}
+Write $v=1-x=\sin^2\theta$. Choose a smooth $0\le\chi\le1$ equal to one for $x\le1/6$ and zero for $x\ge1/3$. The cutoff potential $F(\theta)=\int_0^x\chi(s)/(s+\epsilon)\,ds$ has the same one-step drift as $G$ when $x\le1/8$, for all sufficiently small $\eta$. When $1/8<x\le1/2$, its first-order drift is $\eta\chi(x)G'\E g\ge0$ and its Taylor error is uniformly $O(\eta^2)$; when $x>1/2$ it is constant over the step. Since $\pi_\eta(x\le1/2)\le2\E v=O(\eta)$, stationarity of $F$ gives $\pi_\eta(x\le1/8)=O(\eta^2)$.
+
+Now set $V=v^2$. Its first-order angular drift is $V'\E g=-4\Delta x v^2$. Along a step of length at most $\eta$, $|V''|\le12\sin^2\theta$ at each intermediate angle, and $\sin^2(\theta+h)\le2v+2\eta^2$ for $|h|\le\eta$. The Taylor remainder from the second derivative is therefore $O(\eta^2(v+\eta^2))$; replacing the angular step by $\eta g$ in the linear term costs $O(\eta^3)$. Invariance and $\E v=O(\eta)$ give $\E[xv^2]=O(\eta^2)$ and hence $\E v^2\le8\E[xv^2]+\pi_\eta(x\le1/8)=O(\eta^2)$. The fourth moments of $\theta/\sqrt\eta$ are uniformly bounded, since $|\theta|\le(\pi/2)|\sin\theta|$. Uniform integrability and \eqref{eq:oupaper} now give $\E_{\pi_\eta}[\theta^2/\eta]\to\nu/(2n\Delta)$.
+
+\paragraph{Readout crossover.}
+With observation noise $\sigma=c_{\mathrm{noise}}\sqrt\eta$ and the realized weight known to the evaluator, revealing $A$ gives current-sign accuracy $\Phi(|w_B|/\sigma)$. Estimating $A$ from the observed sign first costs a vanishing probability, uniformly on each compact rescaled angle set. The limiting mean next-sign accuracy is consequently
+\[
+ \frac12+\frac{\beta}{\pi}\arctan\!\left(
+        \frac{\sqrt{\nu/(2n\Delta)}}{c_{\mathrm{noise}}}\right).
+\]
+The arctangent follows from the polar angle of two independent Gaussians. Under fixed positive $\sigma$ the gain instead tends to zero by $\E w_B^2=O(\eta)$ and Gaussian total variation. Under exact readout, for every $0<\eta<1/2$ the gain is $\beta/2$ almost surely by non-atomicity. Thus taking the noise level to zero before the step size gives a different limiting accuracy from taking the step size to zero first.
+
+Figure~\ref{fig:smallstep-sanity} compares these stationary predictions with finite trajectories starting on the background axis, the task axis, or at a uniform angle.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/smallstep_sanity.pdf}
+\caption{Finite-horizon trajectories compared with the stationary small-step limit, with $\alpha=.9$, $\beta=.6$, $n=8$ and $c_{\mathrm{noise}}=\sqrt{\nu/(2n\Delta)}$. The runs use five prespecified step sizes, three starting cohorts and 192 independent replicas per cohort and step size, with horizon $\lceil70/(\eta\Delta)\rceil$. Points are cohort means with one standard error across endpoints. In (A) the dashed line is the limiting invariant second moment $\nu/(2n\Delta)\simeq0.1604167$. In (B) the points give a finite-horizon attainable-accuracy lower bound, while the dashed line is the limiting invariant Bayes accuracy of $65\%$. The endpoints need not be stationary.}\label{fig:smallstep-sanity}
+\end{figure}
+
+
+The \href{https://github.com/Mr-NuLl-01/Width_Sufficiency/blob/main/root_dynamics/DEPENDENT_BATCHES.md}{dependent-batch supplement} treats consecutive windows in one continuing chain, derives the martingale correction and records the covariance calculation. The \href{https://github.com/Mr-NuLl-01/Width_Sufficiency/tree/main/root_dynamics/contiguous_sanity}{contiguous-window data} are a separate experiment. The fourth-moment argument above concerns the IID update only.

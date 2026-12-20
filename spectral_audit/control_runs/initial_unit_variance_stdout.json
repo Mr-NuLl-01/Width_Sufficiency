@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "fixedParameters": {
+    "M": 10000,
+    "N": 128,
+    "alpha": "199/200",
+    "beta": "98/99",
+    "lambda": "1/20"
+  },
+  "witnessGap": {
+    "lo": "0.0036172610060977",
+    "hi": "0.0036172610060978"
+  },
+  "twoNodeCrossCheck": {
+    "ambient": 1000,
+    "rankAtMostExcluded": 40,
+    "cellsInMillionths": [
+      "545",
+      "908",
+      "1400",
+      "1927",
+      "2218",
+      "1973",
+      "1322",
+      "705",
+      "322"
+    ],
+    "penaltyGapLower": "0.0057246470047244",
+    "comparatorGapUpper": "0.0050701960629922",
+    "variancePerCoordinateLower": "0.00000893057959834542",
+    "covarianceTailTraceLower": "0.00893057959834542141",
+    "status": "PASS"
+  },
+  "allPositiveNodes": [
+    {
+      "d": 100,
+      "excluded": 38,
+      "minimumCovarianceRank": 39,
+      "ceilingTest": 40,
+      "mesh": 128,
+      "excludedRankPenaltyGapLower": "0.0040085570601293",
+      "higherRankRelaxationGapUpper": "0.0032397858883549",
+      "variancePerCoordinateLower": "0.00000043970666034264",
+      "covarianceTailTraceLower": "0.00004397066603426430",
+      "strictCertificate": true,
+      "comparatorCannotSeparateAtCeilingTestUsingThisRelaxation": true
+    },
+    {
+      "d": 512,
+      "excluded": 56,
+      "minimumCovarianceRank": 57,
+      "ceilingTest": 58,
+      "mesh": 256,
+      "excludedRankPenaltyGapLower": "0.0039616655321328",
+      "higherRankRelaxationGapUpper": "0.0035870249495129",
+      "variancePerCoordinateLower": "0.00000034466729094978",
+      "covarianceTailTraceLower": "0.00017646965296628827",
+      "strictCertificate": true,
+      "comparatorCannotSeparateAtCeilingTestUsingThisRelaxation": true
+    },
+    {
+      "d": 1000,
+      "excluded": 60,
+      "minimumCovarianceRank": 61,
+      "ceilingTest": 62,
+      "mesh": 128,
+      "excludedRankPenaltyGapLower": "0.0038062809372695",
+      "higherRankRelaxationGapUpper": "0.0035179001717969",
+      "variancePerCoordinateLower": "0.00000010805740625544",
+      "covarianceTailTraceLower": "0.00010805740625544109",
+      "strictCertificate": true,
+      "comparatorCannotSeparateAtCeilingTestUsingThisRelaxation": true
+    },
+    {
+      "d": 4096,
+      "excluded": 64,
+      "minimumCovarianceRank": 65,
+      "ceilingTest": 66,
+      "mesh": 256,
+      "excludedRankPenaltyGapLower": "0.0036496980607905",
+      "higherRankRelaxationGapUpper": "0.0033740010897655",
+      "variancePerCoordinateLower": "0.00000000331868526223",
+      "covarianceTailTraceLower": "0.00001359333483409856",
+      "strictCertificate": true,
+      "comparatorCannotSeparateAtCeilingTestUsingThisRelaxation": true
+    }
+  ],
+  "interpretation": "Upper bounds on the scalar-function relaxation do not bound actual optimal covariance rank."
+}

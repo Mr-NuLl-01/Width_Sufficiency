@@ -1,0 +1,31 @@
+{
+  "kind": "axis_control",
+  "optimizer": [
+    "GD",
+    "SGD"
+  ],
+  "experiment_provenance": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source_sha256": "1898582acd0891468a1394fb463f66b910d695a4f17ae1cded57635a490764bc"
+  },
+  "seeds": [
+    1103,
+    2081,
+    3109,
+    4199,
+    5209,
+    6287,
+    7331,
+    8353
+  ],
+  "steps": 3000,
+  "task_only_fixed_population_loss": 0.15000000000000002,
+  "lr": 0.08,
+  "batch": 64,
+  "frozen_weights": "none",
+  "initialization": "Same ReLU parameters as relu_generic except W1[A_input, :]=0 exactly",
+  "scope": "Independent prespecified stationary-axis control, not typical initialization"
+}

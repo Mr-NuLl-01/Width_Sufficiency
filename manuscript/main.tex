@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
+\usepackage{tabularx,array,placeins}
+\setlength{\emergencystretch}{1em}
+\usepackage{xcolor}
+\usepackage[pdfborder={0 0 0},colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\definecolor{MidnightBlue}{RGB}{26,69,108}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\DeclareMathOperator{\tr}{tr}
+\title{Width Is Not Predictive Sufficiency\\[4pt]
+\large Finite Counterexamples for Whitened JEPA and Sliced LeJEPA}
+\input{author}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A representation trained to predict its own future can retain a slowly changing background and discard a highly predictable class. We determine exactly how this depends on width in a finite product-refresh model with a whitened encoder and an unrestricted prediction head. The full observation predicts the next class with 99\% accuracy. Every globally optimal code of width up to 9,999 gives only 1\%, the chance rate. At width 10,000 the worst and best optimal codes score about 1.99\% and 99\%, respectively; from width 10,098 onward every feasible optimum scores 99\%. For an expected finite-batch sliced LeJEPA objective, we construct finite models in which every optimum has full covariance rank but is independent of the task. Adding a fixed, class-distinguishing target to the whitened objective yields a sharp recovery threshold for a linear auxiliary head. With an unrestricted measurable auxiliary head, the combined loss can instead have an unattained infimum. Finally, along a population gradient flow, the code predicts the next class with 99\% accuracy at every finite time, even as accuracy at any fixed positive Gaussian readout noise level tends to 1\%.
+\end{abstract}
+
+\section{Introduction}
+When a predictor forecasts a raw observation, its target is fixed by the data. In a joint-embedding predictive architecture (JEPA), the encoder maps both the input and the target into a learned representation. A slowly changing background can then be easier to predict than a class label, even when the next class is predictable from the input. Slow-feature analysis and predictive-architecture experiments exhibit related selection effects \cite{sprekeler,sobal}; recent spectral results connect downstream recovery to leading cross-view modes \cite{luthra}. In particular, Balestriero and LeCun \cite[Prop.~3]{platonic} identify a nuisance-only regime by ordering the product spectrum for independent corruptions under whitened alignment. We ask what happens when the model has room for more than one such mode: how wide must a representation be before \emph{every} optimum retains the task?
+
+Chen \cite{chen} gave a finite scalar counterexample. For vector encoders, Chen used equality in law when the background can reproduce the output distribution (Sect.~3.2), and obtained risk endpoints for a separate sign model (Thm.~5). We keep one finite world fixed and allow the predictor to be refitted without restriction. We classify the task scores of all optimal subspaces, including those that occupy only part of a tied eigenspace. This gives the first width at which optimal accuracy ceases to be unique and the first width at which every optimum recovers the task. For the expected finite-batch sliced objective, our comparison uses finite encoder tables and does not require the background to reproduce an encoder's marginal law. Nuisance retention by itself \cite{xu} is weaker than losing all task information; positive identifiability results \cite{klindt} concern different assumptions on the views, dynamics, and objective.
+
+After classifying the optimal subspaces, we ask what changes when the model must also predict a fixed target, and how much information survives additive noise at readout. Table~\ref{tab:roadmap} lists the proofs and the parts verified computationally. Proof sources, certificate programs, and per-seed results are available at \url{https://github.com/Mr-NuLl-01/Width_Sufficiency}.
+
+\begin{table}[htbp]\centering
+\caption{Results and their verification. Lean verifies the finite statements specified below.}\label{tab:roadmap}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.27\linewidth}@{}}
+\toprule
+Result & Scope & Evidence \\ \midrule
+Width cutoff (Thm.~\ref{thm:white}; App.~\ref{app:grid}) &
+All feasible widths; exact optimal scores. Fourteen slow bits suffice in a second model (App.~\ref{app:multi}). &
+Analytic; Lean: blind range, decision scores and spectral-weight identities (App.~\ref{app:lean}). \\
+Sliced loss and rank (Thm.~\ref{thm:soft}; Prop.~\ref{prop:fixedrank}) &
+Full-rank, task-blind optima with sufficiently large background; rank lower bounds in the fixed world. &
+Analytic; exact rational certificates (App.~\ref{app:finitecert}); Lean: conditional finite-frame result. \\
+Fixed target (Sect.~\ref{sec:anchor}) & Linear head: recovery threshold. Unrestricted measurable head: nonattainment. & Analytic spectral comparison and construction. \\
+Exact versus noisy readout (Sect.~\ref{sec:readout}) &
+Exact decoding jumps under a constructed perturbation; the two readouts separate along one flow. &
+Analytic (Apps.~\ref{app:perturb}, \ref{app:whiteflow}); explicit trajectory replay. \\
+Normalization and training controls (Apps.~\ref{app:bn}, \ref{app:dynamics}, \ref{app:stationary_scaling}) &
+Small-radius shared BatchNorm, two-sign SGD, finite-time ReLU training. &
+Analytic controls; interval bounds for BatchNorm; seeded ReLU experiments. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Model and evaluation}
+Let the observed state $X=(A,B)$ have independent uniform coordinates on $[M]$ and $[K]$. Retain $A$ with probability $\alpha$ and $B$ with probability $\beta$, independently; otherwise redraw the corresponding coordinate uniformly. Throughout $0<\beta<\alpha<1$. The main finite instance uses
+\[
+ (M,K,\alpha,\beta)=(10000,100,199/200,98/99).
+\]
+Two views can equivalently retain each coordinate from a common source with probabilities $\sqrt{\alpha}$ and $\sqrt{\beta}$, then redraw independently. This yields the same joint law as $(X,X')$.
+Define $Y=B'$ before learning. For any readout $Z$ of the current observation, or more generally any $Z$ conditionally independent of $Y$ given $B$,
+\begin{equation}\label{eq:accuracy}
+\Acc(Y\mid Z)=\frac{1-\beta}{K}+\beta\Acc(B\mid Z).
+\end{equation}
+Here $\Acc$ denotes the maximum probability of a correct decision given the readout. In the finite model, $Z\perp B$ is equivalent to the chance value $1/K$. The observation has accuracy $\beta+(1-\beta)/K=0.99$ in the main instance, and encoding the current class in one real coordinate suffices to retain that score.
+
+Let $Tg=\E[g(X')\mid X]$. The centered $L^2(X)$ is the orthogonal sum of functions of $A$, functions of $B$, and interactions with zero conditional mean on either coordinate. The associated eigenvalues of $T$ are $\alpha,\beta,\alpha\beta$, with these multiplicities:
+\[
+ m_A=M-1,\qquad m_B=K-1,\qquad m_I=(M-1)(K-1).
+\]
+This follows by conditioning on the independent refresh coins. When using a vector table, write $V=d^{-1}\tr\Cov Z$, $C=d^{-1}\tr\Cov(Z,Z')$, and
+\begin{equation}\label{eq:h}
+ H=\frac1d\E\|f(X)-\E[f(X)\mid A]\|^2.
+\end{equation}
+If the squared energies of the three components, divided by $d$, are $a,b,i$, then $V=a+b+i$, $C=\alpha a+\beta b+\alpha\beta i$, and $H=b+i$.
+
+\section{White vector self-prediction}
+Let $\E f=0$ and $\Cov f=I_d$, and define the per-coordinate squared prediction loss
+\begin{equation}\label{eq:S}
+ S_d(f)=\min_p d^{-1}\E\|p(f(X))-f(X')\|^2,
+\end{equation}
+where the predictor can read every output coordinate. The following theorem does not assume a linear head, although a linear head can realize its optimum.
+
+\begin{theorem}[Fixed-world width cutoff]\label{thm:white}
+For $1\le d\le MK-1$, let $\lambda_{(1)}\ge\cdots$ be the ordered eigenvalues of $T$ on centered fields. The minimum of \eqref{eq:S} is
+\[
+ S_d^\star=1-d^{-1}\sum_{\ell=1}^d\lambda_{(\ell)}^2.
+\]
+Every minimizing coordinate span contains all modes strictly above the cutoff, no modes strictly below it, and an arbitrary subspace of the tied eigenvalue as required by the width. For $d\le M-1$, all minimizers are functions of $A$ and have chance accuracy. For $M\le d\le M+K-2$, with $r=d-(M-1)$, their possible accuracies are exactly
+\begin{equation}\label{eq:midgrid}
+ \{[1+\beta(s-1)]/K:\ s=r+1,\ldots,K\}.
+\end{equation}
+At $d\ge M+K-2$ all minimizers retain the entire state, hence have the same task accuracy as the observation. No jointly white code exists at $d\ge MK$.
+\end{theorem}
+
+\begin{proof}
+Conditional expectation yields
+\[
+ S_d(f)=1-\frac1d\sum_{\ell=1}^d
+ \|\E[T f_\ell\mid f]\|_2^2
+ \ge 1-\frac1d\sum_{\ell=1}^d \|T f_\ell\|_2^2 .
+\]
+The coordinates are orthonormal in centered $L^2$. In an eigenbasis $e_j$ put
+$b_j=\sum_\ell|\langle f_\ell,e_j\rangle|^2$. Then $0\le b_j\le1$, $\sum_j b_j=d$, and the explained squared norm is $\sum_j\lambda_j^2b_j$. Maximizing this weighted sum fills the largest eigenvalues first, with all strictly better eigenvalues saturated. The maximizing subspaces are $T$-invariant. Thus $Tf$ is a linear function of the full vector $f$, and the conditional projection inequality is exact for all such subspaces. Conversely, a global optimum must attain equality in the spectral bound.
+
+When the code has the entire background space and $r$ class dimensions, it is equivalent, up to a linear change of coordinates, to $(A,g(B))$. If $g$ takes $s$ distinct values, its centered coordinate span lies in the $(s-1)$-dimensional space of group-constant functions, so $s\ge r+1$. Every admissible $s$ is attained by partitioning the classes into $s$ nonempty groups, choosing a single centered function distinguishing all these groups, and completing to $r$ orthonormal coordinates. The uniform-prior current-class accuracy from the groups is $s/K$; \eqref{eq:accuracy} gives \eqref{eq:midgrid}. The full background and class spaces distinguish $A$ and $B$ separately. Finally the centered space has dimension $MK-1$.
+\end{proof}
+
+The first transition occurs at $d=10000$: among codes with the same minimum prediction loss, the lowest and highest task accuracies are $(197/99)\%$ (about $1.9899\%$) and $99\%$. All smaller positive widths, including $100$, $512$, $1000$, and $4096$, give exactly $1\%$ at every optimum. From $d=10098$ through the last feasible width $999999$, every optimum scores $99\%$ (Figure~\ref{fig:width}). Requiring only unit marginal variances permits repeated coordinates and need not produce such a cutoff.
+
+The slow subspace need not come from a single large alphabet. Fourteen independent balanced binary variables with retention $0.9995$ have $2^{14}-1=16383$ nonconstant product modes; even their least persistent mode has eigenvalue $0.9995^{14}>98/99$. In this \emph{second} world, every whitened optimum through width $16383$ is again background-only (Appendix~\ref{app:multi}).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{figures/white_width.pdf}
+\caption{Exact width transition in the fixed finite world. The shaded envelope spans discrete attainable scores; intermediate real values need not be attainable. The boundaries follow from Theorem~\ref{thm:white}.}\label{fig:width}
+\end{figure}
+
+\paragraph{Positive excess is not a readout guarantee.}
+At $d\le M-1$, \eqref{eq:S} gives $S_d(f)-S_d^\star\ge(\alpha^2-\beta^2)H$. This bounds conditional variance, not exact real-number decoding. With $\kappa=\alpha^2(1-\beta^2)$, all 990,001 accuracies in
+\begin{equation}\label{eq:grid}
+ 1/K+\beta q/(MK),\quad q=0,1,\ldots,M(K-1)
+\end{equation}
+are attained at \emph{each} exact $0<e<\kappa/d$ for $2\le d\le M-2$. The vector construction and its sharp chance-gap endpoint at $d=M-1$ appear in Appendix~\ref{app:grid}. In particular, two codes with excess $10^{-10}$ can score 1\% and 99\% at width 1000. For independent Gaussian readout noise of standard deviation $\sigma>0$ per coordinate, the gain above chance is at most
+\[
+ \min(0.99-0.01,\;\beta\sqrt{d e/(\alpha^2-\beta^2)}/(\sigma\sqrt{2\pi}))
+\]
+in the main instance. The bound compares $f+\xi$ to $\E[f\mid A]+\xi$ by conditional Gaussian total variation. The $\sqrt d$ dependence reflects an average-coordinate objective, not a dimension-uniform robustness assertion.
+
+
+\section{Expected sliced LeJEPA with a finite batch}
+Use two global views, a shared pointwise encoder, and per-coordinate mean squared distance to the two-view center, as in the algorithmic mean-reduction convention of LeJEPA \cite{lejepa}. The sliced isotropic Gaussian regularizer (SIGReg) compares one-dimensional projections of the feature distribution to a standard Gaussian via empirical characteristic functions. The quadrature frequencies and weights are
+$t_j=5j/8$, $p_j=\exp(-t_j^2/2)$ and $w_j=(5/8)p_j$ for $j=-8,\ldots,8$, with half-weight at the endpoints. Let $N=128$, $\lambda=.05$, $c=(1-\lambda)/2$, and $u$ be uniform on the unit sphere. Each view contains $N$ independent examples. Taking the expectation of its empirical batch statistic gives
+\begin{align}
+ F_d(f)&=c(V-C)+\lambda R_d(\mathcal L(f)), \label{eq:soft}\\
+ R_d(\mathcal L(f))&=\sum_jw_j\E_u\big[N|\phi_j(u)-p_j|^2+1-|\phi_j(u)|^2\big],\quad
+ \phi_j(u)=\E e^{it_j u^\top f(X)}.\nonumber
+\end{align}
+The term $1-|\phi_j(u)|^2$ is the variance contribution from estimating the characteristic function on a finite batch. Averaging any positive number of independent uniform random slices per batch, and then taking expectation, gives the sphere integral. Freezing one set of directions need not give this integral.
+
+\begin{theorem}[Dimension-free replacement margin]\label{thm:soft}
+Set $W=\sum_j w_jt_j^2$. For $g(a)=f(a,J_a)$ with $J_a$ independent uniform labels, used for all views and slices,
+\[
+ F_d(f)-\E_JF_d(g)\ \ge\
+ \left[c(\alpha-\beta+(1-\alpha)/M)-\frac{\lambda(N-1)W}{M}\right]H.
+\]
+With the main finite-world parameters the bracket exceeds $1/4000$. For each finite ambient $d$, the minimum is attained, all optimal tables are nonconstant, and every optimal code is independent of the fixed task.
+\end{theorem}
+\begin{proof}
+The expected centered variance after replacement is $V-H/M$, since the mean of the random background table has variance $dH/M$. The replacement has cross-view covariance trace equal to $\alpha$ times its centered variance trace. The alignment improvement is therefore at least the first term of the displayed margin times $H$.
+
+For each fixed $u,j$, the replacement characteristic function has mean $\phi_j$, so the exact increase of the penalty in expectation comes from $(N-1)\Var_J(\phi_{g,j})$. Independent rows and $|e^{itx}-e^{ity}|\le|t||x-y|$ give
+\[
+ \Var_J(\phi_{g,j}(u))\le t_j^2 M^{-1}\E_A \Var(u^\top f\mid A).
+\]
+The same replacement is used before averaging directions. The isotropy identity $\E_u uu^\top=I_d/d$ makes the averaged right-hand side $t_j^2 H/M$. This proves the inequality. If $H>0$, at least one deterministic background table has strictly smaller loss. For the stated constants, attainment and exclusion of constants follow from Appendix~\ref{app:softtechnical}.
+\end{proof}
+
+At a prescribed positive excess $e$, all scores in \eqref{eq:grid} are attainable at $F_d^\star+e$. Take a sufficiently small perturbation of a background minimizer; within each background set a prospective grouping of classes, and use distinct values for different row-groups. It yields the desired accuracy. A positive scaling preserves that partition and sends the nonzero alignment cost to infinity while the regularizer stays bounded. Continuity reaches the requested loss with that same accuracy.
+
+\section{Ambient width versus covariance rank}
+For $d=1$, any nonconstant scalar minimizer already has full covariance rank. For $d\ge2$ nonconstancy is weaker than full rank, and a separate argument is needed for the spherical penalty. Complete the square at each nonzero node with $q_j=Np_j/(N-1)$:
+\[
+ R_d=R_{\mathrm{base}}+(N-1)\sum_{j\ne0}w_j\E_u|\phi_j(u)-q_j|^2 .
+\]
+A rank-deficient code lies in an affine hyperplane. After projecting $u$ onto a parallel linear hyperplane, the magnitude of its characteristic function depends on $t_j u_\parallel$ alone. For two distinct nonzero frequencies, the respective densities $\rho_1,\rho_2$ on that hyperplane have positive overlap. A single magnitude cannot match two distinct $q_j$ there. The weighted error sum therefore admits a lower bound independent of the affine hyperplane:
+\begin{equation}\label{eq:rhooverlap}
+ \delta_d=(p_1-p_2)^2 \int
+ \frac{w_1\rho_1(v)w_2\rho_2(v)}{w_1\rho_1(v)+w_2\rho_2(v)}\,dv>0.
+\end{equation}
+It follows from minimizing two weighted squares pointwise and from $||\phi|-q|\le|\phi-q|$. Set the integrand to zero wherever its denominator vanishes.
+
+Use an equally weighted table of $M$ independent standard Gaussian vectors for comparison. The expected loss above $\lambda R_{\mathrm{base}}$ is bounded by
+\begin{equation}\label{eq:gaussbound}
+ c(1-\alpha)+\lambda\frac{\sum_{j\ne0}w_jp_j^2}{N-1}
+ +\lambda\frac{N-1}{M}\sum_{j\ne0}w_j(1-p_j^2).
+\end{equation}
+For each fixed $d$, choose $N$ large enough that $\lambda (N-1)\delta_d$ exceeds the first two terms, then choose $M$ large enough to preserve both the strict inequality and the positive replacement margin. At least one such table has lower loss than every rank-deficient code. Thus all global minimizing codes are full-rank and still independent of the task. This argument retains the transition probabilities, class count, penalty weight, and quadrature grid. Here both $N$ and $M$ may depend on $d$.
+
+\begin{proposition}[Fixed-batch strengthening]\label{prop:fixedrank}
+For each $d\ge64$, one can retain the original $N=128$, and choose sufficiently large finite $M$, such that every minimizing code has full covariance rank and is task-independent.
+\end{proposition}
+The proof uses rotational mixing at fixed mean for the continuous marginal-law problem, rules out its last rank-deficient hyperplane case by a controlled mean shift, and then transfers the resulting strict gap in the objective to finite uniform tables. The full argument is in Appendix~\ref{app:rank}. This is an existence result at fixed $d$, without a practical $M(d)$ or a dimension-uniform condition number. For the original $M=10000$ and $N=128$, exact rational certificates instead give rank at least $41,61,65,69$ at widths $100,512,1000,4096$, respectively (Appendix~\ref{app:finitecert}). These are lower bounds on algebraic rank, not full-rank conclusions for those four instances.
+
+\input{anchor_section}
+
+\section{Exact decoding and noisy readout}\label{sec:readout}
+For a finite set of distinct codewords, exact decoding is insensitive to the distance between them. Gaussian noise makes the separation matter. We compare the two readouts first by changing the transition kernel, then by following a single training trajectory with the kernel fixed.
+
+\paragraph{Perturb the transition.}
+In the fixed world a balanced background sign and an injective class statistic can be coupled by an arbitrarily small reversible change to the transition. Its leading eigenfunction is now the background sign plus a small class-dependent offset. Every optimal white span at $1\le d\le9999$ contains this direction: its sign distinguishes the background sign, and its offset resolves the class. Thus all these optima jump from $1\%$ to $99\%$ under exact decoding. At fixed positive Gaussian readout noise, their gain above chance tends to zero with the size of the perturbation. Appendix~\ref{app:perturb} gives the kernel explicitly and bounds the noisy score for nearby, not necessarily optimal, codes.
+
+\paragraph{Follow a single training trajectory.}
+For the same unperturbed world, consider the population gradient flow on whitened tables with the prediction head optimized out. At $2\le d\le9999$, almost every continuously initialized frame gives an injective code at \emph{every finite time}, even as the frame converges to a background-only optimum. Exact accuracy is therefore $99\%$ throughout finite time and is $1\%$ at the limit. At each fixed noise level $\sigma>0$, noisy accuracy instead tends to $1\%$ along this very path (Proposition~\ref{prop:whiteflow}). At one point on an explicit width-1000 trajectory the per-coordinate excess is $9.33\times10^{-13}$, yet at $\sigma=0.02$ the noisy score is at most $1.021\%$. This value is a bound for that trajectory, not a universal threshold.
+
+\section{What to test}
+Width counts coordinates. Covariance rank counts the independent directions they span. In our examples, none of those directions need carry information about the chosen task. The examples suggest a direct test: fix the state of interest while replacing the background, then fix the background while changing that state. Evaluate both the projection and the pre-projection features, at the noise or resolution at which they will actually be read. A downstream task fixed before training makes this comparison meaningful.
+
+The constructions concern specified population objectives, not the prevalence of task loss in vision models. Appendix~\ref{app:bn} treats a distinct shared-normalization objective with frozen affine parameters and bounded small activations. Appendices~\ref{app:dynamics} and~\ref{app:stationary_scaling} separate changes of hypothesis class from changes of optimizer in finite controls. The seeded ReLU runs track finite training trajectories. For the two-sign update, we also derive the small-step limit of its stationary laws.
+
+\paragraph{Use of AI.}
+Yifei Wang used GPT-6.2 Astra in this research to develop and check arguments, write and run computational experiments, and prepare the manuscript.
+
+\smallskip
+\noindent\footnotesize This manuscript is distributed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license}. The original verification software is licensed separately (MIT).\normalsize
+
+\appendix
+\input{appendices}
+
+\clearpage
+\input{references}
+\end{document}

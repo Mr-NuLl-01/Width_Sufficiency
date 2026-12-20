@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+type: software
+title: "Width Is Not Predictive Sufficiency: Reproducibility Package"
+message: "For the mathematical results cite the manuscript below; for the reproducibility software cite the software release. The MIT designation applies to the original software, not the manuscript PDF."
+authors:
+  - given-names: "Yifei"
+    family-names: "Wang"
+version: "1.0"
+repository-code: "https://github.com/Mr-NuLl-01/Width_Sufficiency"
+license: MIT
+abstract: "Proof sources, exact interval certificates and controlled synthetic experiments for finite counterexamples in whitened JEPA and sliced LeJEPA. The original manuscript PDF included in this package is licensed CC BY 4.0; LICENSES.md identifies the separate scopes."
+keywords:
+  - self-supervised learning
+  - representation learning
+  - formal verification
+  - reproducibility
+preferred-citation:
+  type: unpublished
+  title: "Width Is Not Predictive Sufficiency: Finite Counterexamples for Whitened JEPA and Sliced LeJEPA"
+  authors:
+    - given-names: "Yifei"
+      family-names: "Wang"
+  license: CC-BY-4.0

@@ -1,0 +1,26 @@
+{
+  "alpha": 0.9,
+  "beta": 0.6,
+  "n": 8,
+  "eta": [
+    0.06,
+    0.03,
+    0.015,
+    0.0075
+  ],
+  "horizon_ceil": "45.0/(eta*gap)",
+  "fixed_seed": 2026122003,
+  "cohorts": [
+    "background axis",
+    "task axis",
+    "uniform"
+  ],
+  "per_cohort": 128,
+  "sampling": "one continuous sign-refresh sequence per replica; do not restart between steps",
+  "independent_oracle_reference_same_noise": 0.65,
+  "noise_coefficient_c": 0.4005204946899305,
+  "theoretical_long_run_pair_variance": 3.2156521739130435,
+  "limiting_gaussian_variance_reference": 0.669927536231884,
+  "theoretical_noisy_readout_limit": 0.713085472684324,
+  "scope": "finite-horizon control only, not asymptotic mixing evidence"
+}

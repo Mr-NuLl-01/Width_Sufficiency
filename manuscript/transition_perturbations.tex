@@ -1,0 +1,38 @@
+\section{Transition perturbations: stable at positive readout noise, unstable in exact arithmetic}\label{app:perturb}
+Let $Q$ replace $T$ while keeping the same uniform stationary marginals. Set $\eta=\|Q-T\|_{2\to2}$ and write $Y_Q$ for the class coordinate of the next state under $Q$. For any code (possibly followed by independent readout noise) and any fixed decision, the difference in success scores under the old and new laws is at most
+\begin{equation}\label{eq:labeltv}
+ \delta_Y=\frac12\E_X\sum_j |(Q-T)(\mathbf1_{\{B=j\}})(X)|
+ \le \frac{\eta\sqrt{K-1}}2 .
+\end{equation}
+To see the bound, subtract $1/K$ in each indicator, use Cauchy--Schwarz over $X$ and the labels, and sum the squared centered indicator norms, which equal $1-1/K$. Taking a supremum over decisions preserves the bound.
+
+\paragraph{White reversible perturbations.}
+Suppose $Q$ is self-adjoint and $\eta<(\alpha-\beta)/2$. Its leading $(M-1)$ centered eigenvalues are at least $\alpha-\eta$, and the magnitudes of the rest are at most $\beta+\eta$. Thus for $d\le M-1$ the exact white optimum spans the leading modes of $Q$, by the proof of Theorem~\ref{thm:white} applied to $Q^2$. To compare the old and new leading subspaces, let $P_A$ project on the background space, $\mathcal U_Q$ be the leading $(M-1)$-dimensional space of $Q$, $B=Q|_{\mathcal U_Q}$ and $L=T|_{P_A^\perp}$ on the centered space. Then $X_0=(I-P_A)|_{\mathcal U_Q}$ satisfies
+\[
+ X_0 B-L X_0=(I-P_A)(Q-T)|_{\mathcal U_Q}.
+\]
+Integrating $e^{tL}(I-P_A)(Q-T)e^{-tB}$ over $t\ge0$ gives $X_0$ and proves $\|X_0\|\le\eta/(\alpha-\beta-\eta)$. For an $e$-suboptimal white code, the mean projection energy outside $\mathcal U_Q$ is at most $e/[(\alpha-\eta)^2-(\beta+\eta)^2]$, by the spectral energy bound. Hence
+\begin{equation}\label{eq:robwhite}
+ \sqrt H\le
+ \frac{\eta}{\alpha-\beta-\eta}+
+ \sqrt{\frac{e}{(\alpha-\eta)^2-(\beta+\eta)^2}}.
+\end{equation}
+Adding independent Gaussian readout noise therefore bounds the accuracy above chance by $\delta_Y+\beta\sqrt{dH}/(\sigma\sqrt{2\pi})$, including for the optimum. A centered spectral-gap estimate here gives linear dependence on $\eta$, rather than the square root obtained by simply translating an objective perturbation into a loss budget.
+
+\paragraph{A non-reversible bound for the soft objective.}
+The expected pointwise regularizer is unchanged because the single-view marginal is unchanged. Write $V$ and $H$ as in \eqref{eq:h}, and $\gamma_F$ for the bracket in Theorem~\ref{thm:soft}. The alignment perturbation is $-c\langle f,(Q-T)f\rangle/d$ after centering. Decompose $f$ into its row mean and residual. The random row substitution has mean-zero residual in expectation, so the residual cross terms there vanish. The original cross term is at most $2c\eta\sqrt{VH}$ in magnitude; the sum of the two quadratic residual bounds is at most $2c\eta H$. Thus
+\[
+ F_{d,Q}(f)-\E F_{d,Q}(g)
+ \ge(\gamma_F-2c\eta)H-2c\eta\sqrt{VH}.
+\]
+For $g$ the same random replacement as before, any $e$-suboptimal $f$ makes the left side at most $e$. If $\eta<1-\alpha$ and $D_F=\gamma_F-2c\eta>0$, then
+\[
+ V\le\frac{F_{d,Q}(0)+e}{c(1-\alpha-\eta)},\qquad
+ \sqrt H\le
+ \frac{c\eta\sqrt V+\sqrt{c^2\eta^2 V+D_F e}}{D_F}.
+\]
+The same noisy-readout bound follows by \eqref{eq:labeltv}. If $Q$ and its adjoint both preserve the background space, the cross term is exactly zero, and all existing optima depend only on $A$ for this local range. In that case $Y_Q$ has uniform conditional law given $A$. The bounds depend on the loss excess $e$ and hold independently of the optimizer used to obtain the code.
+
+\paragraph{Exact decoding can jump under arbitrarily small reversible perturbations.}
+Choose a balanced background sign $u$ and the normalized, injective class statistic $q$ of Section~\ref{sec:anchor}. As an operator on the uniform finite space, perturb the transition by $\delta(u\otimes q+q\otimes u)$, with $\delta>0$. The perturbation has norm $\delta$, is symmetric, and its row and column sums vanish; $\delta<(1-\alpha)(1-\beta)/(2\|q\|_\infty)$ ensures that all transition entries remain positive. The unique largest eigenmode is $u\cos\theta+q\sin\theta$, $\tan(2\theta)=2\delta/(\alpha-\beta)$. For small positive $\delta$ its sign identifies the background sign and the offset identifies $B$. Every optimal white span at a width $1\le d\le M-1$ must contain this leading eigenmode. The new next-class posterior equals the old posterior plus $\delta u q(j)/K$ in class $j$. If $2\delta\|q\|_\infty/K<\beta$, its maximizer still guesses the current class; its population score is unchanged since $\E[u(A)q(B)]=0$. Thus the noiseless task accuracy jumps from 1\% to 99\% in every optimal code, for arbitrarily small $\delta$, while \eqref{eq:robwhite} bounds the gain at every fixed positive noise level.
+

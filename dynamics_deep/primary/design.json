@@ -1,0 +1,60 @@
+{
+  "M": 32,
+  "K": 8,
+  "d": 4,
+  "alpha": 0.97,
+  "beta": 0.85,
+  "widths": [
+    32,
+    32
+  ],
+  "architectures": [
+    "linear",
+    "lifted_linear",
+    "relu_generic",
+    "relu_background_init"
+  ],
+  "optimizers": [
+    "GD",
+    "SGD"
+  ],
+  "loss": "expected squared whitened pair distance / (2*d)",
+  "loss_floors": {
+    "linear": 0.12000000000000002,
+    "lifted_linear": 0.030000000000000027,
+    "relu_generic": 0.030000000000000027,
+    "relu_background_init": 0.030000000000000027
+  },
+  "full_input_bayes": 0.86875,
+  "chance": 0.125,
+  "batch": 64,
+  "steps": 3000,
+  "lr": 0.08,
+  "seed_list": [
+    1103,
+    2081,
+    3109,
+    4199,
+    5209,
+    6287,
+    7331,
+    8353
+  ],
+  "trace_every": 25,
+  "readout_noise_sds": [
+    0.1,
+    0.4,
+    1.0
+  ],
+  "eval_seed": 27173,
+  "eval_draws_per_state": 32,
+  "raw_condition_failure_threshold": 10000000000.0,
+  "whiten_error_tolerance": 1e-09,
+  "data": "uniform finite refresh world; no external data, no true task labels in training",
+  "stage": "primary",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_sha256": "1898582acd0891468a1394fb463f66b910d695a4f17ae1cded57635a490764bc"
+}

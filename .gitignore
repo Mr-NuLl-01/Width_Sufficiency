@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.lake/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+.local_tex/
+.mpl_cache/
