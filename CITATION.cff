@@ -6,6 +6,7 @@ authors:
   - given-names: "Yifei"
     family-names: "Wang"
 version: "1.0"
+doi: "10.5281/zenodo.25434727"
 repository-code: "https://github.com/Mr-NuLl-01/Width_Sufficiency"
 license: MIT
 abstract: "Proof sources, exact interval certificates and controlled synthetic experiments for finite counterexamples in whitened JEPA and sliced LeJEPA. The original manuscript PDF included in this package is licensed CC BY 4.0; LICENSES.md identifies the separate scopes."

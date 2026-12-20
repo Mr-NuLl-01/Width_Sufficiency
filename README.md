@@ -4,6 +4,8 @@
 
 [Read the paper (PDF)](manuscript/main.pdf) · [LaTeX source](manuscript/main.tex) · [Reproduce the results](#reproduce-the-results) · [Evidence by claim](#evidence-by-claim) · [Citation](CITATION.cff) · [Licenses](LICENSES.md)
 
+[GitHub Release v1.0](https://github.com/Mr-NuLl-01/Width_Sufficiency/releases/tag/v1.0) · [Archived reproducibility package and version DOI](https://doi.org/10.5281/zenodo.25434727)
+
 The observation in this model records a background and a class. From the current observation, a decoder can predict the next class with **99%** accuracy. The background changes even more slowly than the class, however, and supplies thousands of orthogonal directions. At widths up to **9,999**, every globally optimal whitened self-predictor uses only those background directions. Even a decoder that knows the entire coding table scores just **1%**, the chance rate for 100 classes.
 
 The two thresholds mark different events: when the best optimal code first recovers the task, and when the worst one does.
